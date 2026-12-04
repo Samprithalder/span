@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const ci = process.env.CI === 'true';
+const ci = process.env['CI'] === 'true';
 
 export default defineConfig({
   testDir: "./tests/e2e",

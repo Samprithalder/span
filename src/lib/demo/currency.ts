@@ -170,7 +170,7 @@ export const frankfurterProvider: CurrencyProvider = {
 };
 
 export function getCurrencyProvider(): CurrencyProvider {
-  const provider = process.env.CURRENCY_PROVIDER || "demo";
+  const provider = process.env['CURRENCY_PROVIDER'] || "demo";
   switch (provider) {
     case "frankfurter":
       return frankfurterProvider;

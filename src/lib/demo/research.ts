@@ -309,7 +309,7 @@ export const demoResearchProvider: ResearchProvider = {
     await new Promise((resolve) => setTimeout(resolve, 300 + Math.random() * 400));
 
     const destinationKey = params.destination?.toLowerCase() || "default";
-    let results = DEMO_RESEARCH[destinationKey] || DEMO_RESEARCH.default!;
+    let results = DEMO_RESEARCH[destinationKey] || DEMO_RESEARCH['default']!;
 
     // Filter by type
     if (params.type !== "all") {

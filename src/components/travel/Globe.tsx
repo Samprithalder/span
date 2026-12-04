@@ -44,7 +44,7 @@ const GlobeView = ({
     if (!globeRef.current) return;
 
     // Clear existing arcs
-    const existingArcs = globeRef.current.children.filter((child) => child.userData.isArc);
+    const existingArcs = globeRef.current.children.filter((child) => child.userData['isArc']);
     existingArcs.forEach((arc) => {
       globeRef.current?.remove(arc);
       if (arc instanceof THREE.Line) {
@@ -88,7 +88,7 @@ const GlobeView = ({
         if (progress > 1) progress = 0;
         const drawnPoints = curve.getPoints(Math.floor(50 * progress));
         line.geometry.setFromPoints(drawnPoints);
-        const positionAttr = line.geometry.attributes.position;
+        const positionAttr = line.geometry.attributes['position'];
         if (positionAttr) positionAttr.needsUpdate = true;
         animationRef.current = requestAnimationFrame(animate);
       };
@@ -100,7 +100,7 @@ const GlobeView = ({
   useMemo(() => {
     if (!globeRef.current) return;
 
-    const existingMarkers = globeRef.current.children.filter((child) => child.userData.isMarker);
+    const existingMarkers = globeRef.current.children.filter((child) => child.userData['isMarker']);
     existingMarkers.forEach((marker) => {
       globeRef.current?.remove(marker);
       if (marker instanceof THREE.Mesh) {
