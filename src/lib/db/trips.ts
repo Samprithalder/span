@@ -1,7 +1,12 @@
 import { createId } from "@paralleldrive/cuid2";
-import { and, asc, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
 import { getDb, schema } from "./client";
 import { accommodations, activities, destinations, researchItems, shareTokens, transports, tripCollaborators, trips } from "./schema";
+import { createHash } from "crypto";
+
+function hashToken(token: string): string {
+  return createHash("sha256").update(token).digest("hex");
+}
 
 // ============================================================================
 // Trip CRUD
@@ -411,22 +416,31 @@ export async function createShareToken(tripId: string, userId: string, expiresAt
   const trip = await db.query.trips.findFirst({ where: (t, { eq }) => eq(t.id, tripId) });
   if (!trip) throw new Error("Trip not found");
   if (trip.userId !== userId) throw new Error("UNAUTHORIZED");
+  
   const tokenValue = (await import("@paralleldrive/cuid2")).createId();
+  const tokenHash = hashToken(tokenValue);
+  
   const [token] = await db.insert(schema.shareTokens).values({
-    token: tokenValue,
+    tokenHash,
     tripId,
+    role: "viewer",
     expiresAt: expiresAt ?? new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+    createdBy: userId,
   }).returning();
-  return token;
+  
+  // Return the raw token (only time it's exposed) along with the stored record
+  return { ...token, token: tokenValue };
 }
 
 export async function getTripByShareToken(token: string) {
   const db = getDb();
+  const tokenHash = hashToken(token);
   const shareToken = await db.query.shareTokens.findFirst({
-    where: (st, { eq }) => eq(st.token, token),
+    where: (st, { eq }) => eq(st.tokenHash, tokenHash),
     with: { trip: true },
   });
   if (!shareToken) return null;
+  if (shareToken.revokedAt) return null;
   if (shareToken.expiresAt && new Date(shareToken.expiresAt) < new Date()) {
     return null; // Expired
   }
@@ -435,10 +449,13 @@ export async function getTripByShareToken(token: string) {
 
 export async function revokeShareToken(token: string, userId: string) {
   const db = getDb();
-  const shareToken = await db.query.shareTokens.findFirst({ where: (st, { eq }) => eq(st.token, token) });
+  const tokenHash = hashToken(token);
+  const shareToken = await db.query.shareTokens.findFirst({ where: (st, { eq }) => eq(st.tokenHash, tokenHash) });
   if (!shareToken) throw new Error("Share token not found");
   const trip = await db.query.trips.findFirst({ where: (t, { eq }) => eq(t.id, shareToken.tripId) });
   if (!trip || trip.userId !== userId) throw new Error("UNAUTHORIZED");
-  await db.delete(schema.shareTokens).where(eq(schema.shareTokens.token, token));
+  await db.update(schema.shareTokens)
+    .set({ revokedAt: new Date() })
+    .where(eq(schema.shareTokens.tokenHash, tokenHash));
   return { success: true };
 }

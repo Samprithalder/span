@@ -20,28 +20,26 @@ These exist in the original M1 codebase and are not introduced by M2:
 
 ## M2-Specific Issues
 
-### 1. Clerk Webhook Handler Not Implemented
-**File**: `src/app/api/clerk/webhook/route.ts` (not created)
-**Issue**: User deletion/sync via Clerk webhooks not handled
-**Workaround**: Users synced on first auth; manual cleanup if needed
-**Priority**: Medium — needed for production
+### 1. Clerk Webhook Handler ✅ **IMPLEMENTED**
+**File**: `src/app/api/webhooks/clerk/route.ts`
+**Status**: Implemented with Svix signature verification, idempotent processing, user.created/updated/deleted handlers
+**Status**: ✅ **DONE** — M2.3
 
-### 2. Collaborator Invitation by Email
-**File**: `src/lib/db/trips.ts` → `addCollaborator()`
-**Issue**: Currently accepts `collaboratorEmail` but uses it as userId directly
-**Workaround**: Frontend must resolve email to Clerk user ID before calling API
-**Priority**: Medium — UX improvement
+### 2. Collaborator Invitation by Email ✅ **IMPLEMENTED**
+**File**: `src/app/api/trips/[id]/collaborators/route.ts`
+**Status**: Implemented with email-based invitations, token-based acceptance flow, role assignment
+**Status**: ✅ **DONE** — M2.3
 
-### 3. Share Token UI Not Built
-**API**: `/api/trips/[id]` → `shareToken` field, `POST /api/trips/[id]/share` (not created)
-**Issue**: API supports share tokens but no frontend to generate/copy/revoke
-**Workaround**: API ready, frontend pending
+### 3. Share Token API ✅ **IMPLEMENTED** (UI pending)
+**API**: `POST/GET/DELETE /api/trips/[id]/share-links`, `GET /api/share/[token]`
+**Status**: API complete with SHA-256 hash storage, read-only links, expiry/revocation, 404 on invalid
+**UI**: 📋 Pending — M2.4
 **Priority**: Low — nice to have
 
-### 4. M1→M2 Migration Script Missing
-**Issue**: Existing localStorage trips from M1 demo mode not automatically migrated
-**Workaround**: Users recreate trips; script planned for M2.3
-**Priority**: Medium — affects returning demo users
+### 4. M1→M2 Migration Script ✅ **IMPLEMENTED**
+**Files**: `src/lib/migration/m1-to-m2.ts`, `src/lib/migration/client.ts`, `src/components/travel/MigrationBanner.tsx`
+**Status**: Implemented with Zod validation, duplicate detection, partial failure handling, client-side UI banner
+**Status**: ✅ **DONE** — M2.3
 
 ### 5. No Real Provider Integrations
 **Issue**: Flight/stay/research search still uses demo fixtures
@@ -140,10 +138,10 @@ Never exposed to client; only used in server actions and API routes
 
 | Issue | Status | Target | Owner |
 |-------|--------|--------|-------|
-| Clerk webhook | Open | M2.3 | — |
-| Email collaborator invite | Open | M2.3 | — |
+| Clerk webhook | ✅ **Done** | M2.3 | — |
+| Email collaborator invite | ✅ **Done** | M2.3 | — |
 | Share token UI | Open | M2.4 | — |
-| M1→M2 migration | Open | M2.3 | — |
+| M1→M2 migration | ✅ **Done** | M2.3 | — |
 | Real-time collab | Open | M2.4 | — |
 | E2E auth tests | Open | M2.3 | — |
 | Clerk redirect URLs | Config | Deploy | DevOps |

@@ -345,11 +345,17 @@ export const tripCollaborators = pgTable(
 export const shareTokens = pgTable(
   "share_tokens",
   {
-    token: text("token").primaryKey(),
+    id: text("id").primaryKey().$defaultFn(() => createId()),
+    tokenHash: text("token_hash").notNull().unique(),
     tripId: text("trip_id")
       .notNull()
       .references(() => trips.id, { onDelete: "cascade" }),
+    role: text("role").notNull().default("viewer"),
     expiresAt: timestamp("expires_at", { withTimezone: true }),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    createdBy: text("created_by")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp("updated_at", { withTimezone: true })
       .defaultNow()
@@ -359,6 +365,8 @@ export const shareTokens = pgTable(
   (table) => ({
     tripIdIdx: index("share_tokens_trip_id_idx").on(table.tripId),
     expiresIdx: index("share_tokens_expires_idx").on(table.expiresAt),
+    tokenHashIdx: uniqueIndex("share_tokens_token_hash_idx").on(table.tokenHash),
+    createdByIdx: index("share_tokens_created_by_idx").on(table.createdBy),
   })
 );
 
@@ -382,6 +390,78 @@ export const draftTrips = pgTable(
   (table) => ({
     userIdIdx: index("draft_trips_user_id_idx").on(table.userId),
     expiresIdx: index("draft_trips_expires_idx").on(table.expiresAt),
+  })
+);
+
+// ============================================================================
+// Webhook Events (for idempotent processing)
+// ============================================================================
+
+export const webhookEvents = pgTable(
+  "webhook_events",
+  {
+    id: text("id").primaryKey(), // Clerk event ID
+    type: text("type").notNull(),
+    payload: jsonb("payload").notNull(),
+    processedAt: timestamp("processed_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => ({
+    typeIdx: index("webhook_events_type_idx").on(table.type),
+    processedAtIdx: index("webhook_events_processed_at_idx").on(table.processedAt),
+  })
+);
+
+// ============================================================================
+// Invitations (for collaborator management)
+// ============================================================================
+
+export const invitations = pgTable(
+  "invitations",
+  {
+    id: text("id").primaryKey().$defaultFn(() => createId()),
+    tokenHash: text("token_hash").notNull().unique(),
+    tripId: text("trip_id")
+      .notNull()
+      .references(() => trips.id, { onDelete: "cascade" }),
+    email: text("email").notNull(),
+    role: text("role").notNull().default("viewer"),
+    status: text("status").notNull().default("pending"),
+    invitedBy: text("invited_by")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    invitedAt: timestamp("invited_at", { withTimezone: true }).defaultNow().notNull(),
+    acceptedAt: timestamp("accepted_at", { withTimezone: true }),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => ({
+    tripIdIdx: index("invitations_trip_id_idx").on(table.tripId),
+    emailIdx: index("invitations_email_idx").on(table.email),
+    statusIdx: index("invitations_status_idx").on(table.status),
+  })
+);
+
+// ============================================================================
+// Audit Logs
+// ============================================================================
+
+export const auditLogs = pgTable(
+  "audit_logs",
+  {
+    id: text("id").primaryKey().$defaultFn(() => createId()),
+    userId: text("user_id").references(() => users.id, { onDelete: "set null" }),
+    action: text("action").notNull(),
+    resourceType: text("resource_type").notNull(),
+    resourceId: text("resource_id").notNull(),
+    metadata: jsonb("metadata"),
+    ipAddress: text("ip_address"),
+    userAgent: text("user_agent"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => ({
+    userIdIdx: index("audit_logs_user_id_idx").on(table.userId),
+    resourceIdx: index("audit_logs_resource_idx").on(table.resourceType, table.resourceId),
+    createdAtIdx: index("audit_logs_created_at_idx").on(table.createdAt),
   })
 );
 
@@ -421,3 +501,12 @@ export type NewShareToken = typeof shareTokens.$inferInsert;
 
 export type DraftTrip = typeof draftTrips.$inferSelect;
 export type NewDraftTrip = typeof draftTrips.$inferInsert;
+
+export type WebhookEvent = typeof webhookEvents.$inferSelect;
+export type NewWebhookEvent = typeof webhookEvents.$inferInsert;
+
+export type Invitation = typeof invitations.$inferSelect;
+export type NewInvitation = typeof invitations.$inferInsert;
+
+export type AuditLog = typeof auditLogs.$inferSelect;
+export type NewAuditLog = typeof auditLogs.$inferInsert;

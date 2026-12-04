@@ -17,6 +17,9 @@ A calm, cinematic travel planning application built with Next.js 15, React Three
 - **Destination Research** — Search guides, articles, videos; save to trip with source context
 - **Trip Timeline** — Day-by-day visual timeline with transport, stays, activities, and research
 - **Trip Persistence** — Authenticated trip storage with Neon Postgres, Clerk auth, role-based access
+- **Trip Sharing** — Secure read-only share links with expiry and revocation
+- **Collaboration** — Invite editors/viewers, role-based access control, invitation flow
+- **LocalStorage Migration** — Import M1 demo trips to authenticated account
 - **Provider-Agnostic** — Demo fixtures work offline; real providers behind environment flags
 
 ---
