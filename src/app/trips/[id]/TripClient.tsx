@@ -1,39 +1,76 @@
 "use client";
 
-import { Loader2, } from "lucide-react";
+import { Loader2, AlertTriangle } from "lucide-react";
 import { notFound } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ResearchDrawer } from "@/components/travel/ResearchDrawer";
 import { TripTimeline } from "@/components/travel/TripTimeline";
 import { TripHeader, TripMap, TripSidebar } from "./TripComponents";
+import type { Trip } from "@/lib/domain/trip";
 
 interface TripClientProps {
   tripId: string;
 }
 
 export function TripClient({ tripId }: TripClientProps) {
-  const [trip, setTrip] = useState<any | null>(null);
+  const [trip, setTrip] = useState<Trip | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const loadTrip = () => {
+    let mounted = true;
+
+    const loadTrip = async () => {
       try {
-        const trips = JSON.parse(localStorage.getItem("span-trips") || "[]");
-        const trip = trips.find((t: any) => t.id === tripId);
-        if (trip) {
-          setTrip(trip);
-        } else {
-          setError("Trip not found");
+        // Demo trips load from localStorage
+        if (tripId.startsWith("demo-")) {
+          const trips = JSON.parse(localStorage.getItem("span-trips") || "[]");
+          const trip = trips.find((t: any) => t.id === tripId);
+          if (mounted) {
+            if (trip) {
+              setTrip(trip);
+            } else {
+              setError("Trip not found");
+            }
+          }
+          return;
         }
-      } catch (_err) {
-        setError("Failed to load trip");
+
+        // Database trips load from API
+        const response = await fetch(`/api/trips/${tripId}`, {
+          credentials: "include",
+        });
+
+        if (!response.ok) {
+          if (response.status === 404) {
+            throw new Error("Trip not found");
+          }
+          if (response.status === 403) {
+            throw new Error("You don't have access to this trip");
+          }
+          throw new Error("Failed to load trip");
+        }
+
+        const data = await response.json();
+        if (mounted) {
+          setTrip(data);
+        }
+      } catch (err) {
+        if (mounted) {
+          setError(err instanceof Error ? err.message : "Failed to load trip");
+        }
       } finally {
-        setLoading(false);
+        if (mounted) {
+          setLoading(false);
+        }
       }
     };
 
     loadTrip();
+
+    return () => {
+      mounted = false;
+    };
   }, [tripId]);
 
   if (loading) {
@@ -45,7 +82,20 @@ export function TripClient({ tripId }: TripClientProps) {
   }
 
   if (error || !trip) {
-    return notFound();
+    return (
+      <div className="min-h-screen bg-base flex items-center justify-center p-8">
+        <div className="text-center max-w-md">
+          <AlertTriangle className="h-12 w-12 text-error mx-auto mb-4" />
+          <h2 className="font-display text-2xl font-bold text-text mb-2">
+            {error === "Trip not found" ? "Trip Not Found" : "Access Denied"}
+          </h2>
+          <p className="text-text-muted mb-6">{error}</p>
+          <a href="/trips/new" className="inline-flex items-center gap-2 text-accent-cool hover:underline">
+            Create a new trip
+          </a>
+        </div>
+      </div>
+    );
   }
 
   const tripData = trip!;
@@ -81,7 +131,7 @@ export function TripClient({ tripId }: TripClientProps) {
 
       {/* Research Drawer */}
       <ResearchDrawer
-        destination={tripData.destinations[0]?.city}
+        destination={tripData.destinations[0]?.city ?? ""}
         tripId={tripData.id}
         open={false}
       />

@@ -1,16 +1,16 @@
 "use client";
 
+import { AlertCircle, ArrowLeftRight, CheckCircle, History, Loader2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowLeftRight, Loader2, History, AlertCircle, CheckCircle } from "lucide-react";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
-import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
 import { Separator } from "@/components/ui/Separator";
-import { cn, formatCurrency, formatRelativeTime } from "@/lib/utils";
-import { CurrencyConvertResult, CurrencyHistoryPoint, MajorCurrencyCode, MAJOR_CURRENCIES } from "@/lib/domain/currency";
 import { getCurrencyProvider } from "@/lib/demo/currency";
+import { type CurrencyConvertResult, type CurrencyHistoryPoint, MAJOR_CURRENCIES, type MajorCurrencyCode } from "@/lib/domain/currency";
+import { cn, formatCurrency, formatRelativeTime } from "@/lib/utils";
 
 export function CurrencyConverter() {
   const [fromCurrency, setFromCurrency] = useState<MajorCurrencyCode>("USD");

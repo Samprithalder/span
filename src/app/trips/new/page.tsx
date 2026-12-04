@@ -87,37 +87,68 @@ export default function NewTripPage() {
     setLoading(true);
 
     try {
-      // In demo, create trip in localStorage
-      const trip = {
-        id: `trip-${Date.now()}`,
-        ...formData,
-        destinations: destinations.map((d, i) => ({
-          ...d,
-          id: `dest-${i}`,
-          coordinates: { lat: 0, lng: 0 },
-          arrivalDate: formData.startDate,
-          departureDate: formData.endDate,
-          timezone: formData.timezone,
-        })),
-        transport: [],
-        accommodations: [],
-        activities: [],
-        research: [],
-        currency: {
-          baseCurrency: formData.baseCurrency,
-          localCurrency: formData.localCurrency,
-        },
-        collaborators: [],
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        status: "planning" as const,
-      };
+      // Check if we're in demo mode (no Clerk configured)
+      const isDemo = process.env["NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY"] === undefined ||
+        process.env["NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY"] === "";
 
-      // Save to localStorage
-      const existing = JSON.parse(localStorage.getItem("span-trips") || "[]");
-      localStorage.setItem("span-trips", JSON.stringify([trip, ...existing]));
+      if (isDemo) {
+        // Demo mode: create trip in localStorage
+        const trip = {
+          id: `trip-${Date.now()}`,
+          ...formData,
+          destinations: destinations.map((d, i) => ({
+            ...d,
+            id: `dest-${i}`,
+            coordinates: { lat: 0, lng: 0 },
+            arrivalDate: formData.startDate,
+            departureDate: formData.endDate,
+            timezone: formData.timezone,
+          })),
+          transport: [],
+          accommodations: [],
+          activities: [],
+          research: [],
+          currency: {
+            baseCurrency: formData.baseCurrency,
+            localCurrency: formData.localCurrency,
+          },
+          collaborators: [],
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+          status: "planning" as const,
+        };
 
-      router.push(`/trips/${trip.id}`);
+        // Save to localStorage
+        const existing = JSON.parse(localStorage.getItem("span-trips") || "[]");
+        localStorage.setItem("span-trips", JSON.stringify([trip, ...existing]));
+
+        router.push(`/trips/${trip.id}`);
+      } else {
+        // Authenticated mode: create trip via API
+        const response = await fetch("/api/trips", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({
+            ...formData,
+            destinations: destinations.map((d) => ({
+              city: d.city,
+              country: d.country,
+            })),
+          }),
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json();
+          if (response.status === 401) {
+            throw new Error("Please sign in to create trips");
+          }
+          throw new Error(errorData.error || "Failed to create trip");
+        }
+
+        const trip = await response.json();
+        router.push(`/trips/${trip.id}`);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to create trip");
     } finally {

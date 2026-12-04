@@ -16,6 +16,7 @@ A calm, cinematic travel planning application built with Next.js 15, React Three
 - **Currency Converter** — 20+ currencies, real-time rates (ECB), 30-day history, recent conversions
 - **Destination Research** — Search guides, articles, videos; save to trip with source context
 - **Trip Timeline** — Day-by-day visual timeline with transport, stays, activities, and research
+- **Trip Persistence** — Authenticated trip storage with Neon Postgres, Clerk auth, role-based access
 - **Provider-Agnostic** — Demo fixtures work offline; real providers behind environment flags
 
 ---
@@ -75,6 +76,10 @@ cp .env.example .env.local
 | `CURRENCY_PROVIDER` | `demo` | `demo` \| `frankfurter` | Exchange rate provider |
 | `RESEARCH_PROVIDER` | `demo` | `demo` \| `serpapi` | Web search provider |
 | `GEOCODE_PROVIDER` | `demo` | `demo` \| `maplibre` | Geocoding provider |
+| `DATABASE_URL` | — | PostgreSQL connection string | **Required for M2 persistence** (Neon/Vercel Postgres) |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | — | Clerk publishable key | **Required for M2 auth** |
+| `CLERK_SECRET_KEY` | — | Clerk secret key | **Required for M2 auth** |
+| `CLERK_WEBHOOK_SECRET` | — | Clerk webhook secret | For user sync webhooks |
 
 **Real providers require API credentials and approval.** See [Provider Setup](#provider-setup).
 
