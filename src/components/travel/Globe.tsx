@@ -1,7 +1,7 @@
 "use client";
 
 import { OrbitControls, Stars } from "@react-three/drei";
-import { Canvas, useThree } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { cn } from "@/lib/utils";
@@ -30,6 +30,10 @@ const GlobeView = ({
 
   // Convert lat/lng to 3D coordinates
   const latLngToVector3 = (lat: number, lng: number, radius: number = 1.02) => {
+    // Validate coordinates
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+      return new THREE.Vector3(0, 0, 0);
+    }
     const phi = (90 - lat) * (Math.PI / 180);
     const theta = (lng + 180) * (Math.PI / 180);
     return new THREE.Vector3(
@@ -63,12 +67,20 @@ const GlobeView = ({
 
       const points: THREE.Vector3[] = [];
       trip.destinations.forEach((dest) => {
-        points.push(latLngToVector3(dest.coordinates.lat, dest.coordinates.lng));
+        const point = latLngToVector3(dest.coordinates.lat, dest.coordinates.lng);
+        if (point && Number.isFinite(point.x) && Number.isFinite(point.y) && Number.isFinite(point.z)) {
+          points.push(point);
+        }
       });
+
+      // Need at least 4 points for CatmullRomCurve3
+      if (points.length < 4) return;
 
       // Create curved path
       const curve = new THREE.CatmullRomCurve3(points, false, "centripetal", 0.5);
       const curvePoints = curve.getPoints(50);
+
+      if (!curvePoints.length || curvePoints.some(p => !Number.isFinite(p.x))) return;
 
       const geometry = new THREE.BufferGeometry().setFromPoints(curvePoints);
       const material = new THREE.LineBasicMaterial({
@@ -86,10 +98,16 @@ const GlobeView = ({
       const animate = () => {
         progress += 0.002;
         if (progress > 1) progress = 0;
-        const drawnPoints = curve.getPoints(Math.floor(50 * progress));
-        line.geometry.setFromPoints(drawnPoints);
-        const positionAttr = line.geometry.attributes['position'];
-        if (positionAttr) positionAttr.needsUpdate = true;
+        
+        const pointCount = Math.max(1, Math.floor(50 * progress));
+        const drawnPoints = curve.getPoints(pointCount);
+        
+        if (drawnPoints.length > 0 && drawnPoints.every(p => Number.isFinite(p.x))) {
+          line.geometry.setFromPoints(drawnPoints);
+          const positionAttr = line.geometry.attributes['position'];
+          if (positionAttr) positionAttr.needsUpdate = true;
+        }
+        
         animationRef.current = requestAnimationFrame(animate);
       };
       animate();
@@ -116,6 +134,11 @@ const GlobeView = ({
     trips.forEach((trip, tripIndex) => {
       trip.destinations.forEach((dest) => {
         const position = latLngToVector3(dest.coordinates.lat, dest.coordinates.lng, 1.01);
+        
+        // Validate position
+        if (!position || !Number.isFinite(position.x) || !Number.isFinite(position.y) || !Number.isFinite(position.z)) {
+          return;
+        }
 
         const geometry = new THREE.SphereGeometry(0.015, 16, 16);
         const material = new THREE.MeshBasicMaterial({
@@ -253,6 +276,7 @@ export function StaticGlobe({
               {trip.destinations.slice(0, -1).map((from, i) => {
                 const to = trip.destinations[i + 1];
                 if (!to) return null;
+                
                 const fromPos = latLngToSVG(from.coordinates.lat, from.coordinates.lng);
                 const toPos = latLngToSVG(to.coordinates.lat, to.coordinates.lng);
 
@@ -277,6 +301,14 @@ export function StaticGlobe({
             </g>
           );
         })}
+
+        {/* Style for animation */}
+        <style jsx>{`
+          @keyframes draw {
+            from { stroke-dashoffset: 100; }
+            to { stroke-dashoffset: 0; }
+          }
+        `}</style>
       </svg>
     </div>
   );

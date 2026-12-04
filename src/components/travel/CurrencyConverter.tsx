@@ -1,15 +1,16 @@
 "use client";
 
-import { AlertCircle, ArrowLeftRight, History, Loader2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { Badge } from "@/components/ui/Badge";
+import { ArrowLeftRight, Loader2, History, AlertCircle, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
-import { getCurrencyProvider } from "@/lib/demo/currency";
-import { type CurrencyConvertResult, type CurrencyHistoryPoint, MAJOR_CURRENCIES, type MajorCurrencyCode } from "@/lib/domain/currency";
+import { Card } from "@/components/ui/Card";
+import { Badge } from "@/components/ui/Badge";
+import { Separator } from "@/components/ui/Separator";
 import { cn, formatCurrency, formatRelativeTime } from "@/lib/utils";
+import { CurrencyConvertResult, CurrencyHistoryPoint, MajorCurrencyCode, MAJOR_CURRENCIES } from "@/lib/domain/currency";
+import { getCurrencyProvider } from "@/lib/demo/currency";
 
 export function CurrencyConverter() {
   const [fromCurrency, setFromCurrency] = useState<MajorCurrencyCode>("USD");
@@ -20,9 +21,14 @@ export function CurrencyConverter() {
   const [loading, setLoading] = useState(false);
   const [historyLoading, setHistoryLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [_lastConversion, setLastConversion] = useState<CurrencyConvertResult | null>(null);
+  const [lastConversion, setLastConversion] = useState<CurrencyConvertResult | null>(null);
+  const [isClient, setIsClient] = useState(false);
 
   const provider = getCurrencyProvider();
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const convert = useCallback(async () => {
     const numAmount = parseFloat(amount);
@@ -38,7 +44,6 @@ export function CurrencyConverter() {
         amount: numAmount,
       });
       setResult(conversion);
-      setLastConversion(conversion);
       // Save to localStorage history
       if (typeof window !== "undefined") {
         const saved = JSON.parse(localStorage.getItem("span-currency-history") || "[]");
@@ -109,6 +114,26 @@ export function CurrencyConverter() {
       setLastConversion(saved[0]);
     }
   }, []);
+
+  // Client-side relative time formatter to avoid hydration mismatch
+  const formatRelativeTimeClient = (timestamp: number) => {
+    if (!isClient) return "...";
+    const now = new Date();
+    const d = new Date(timestamp);
+    const diffMs = now.getTime() - d.getTime();
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMs / 3600000);
+    const diffDays = Math.floor(diffMs / 86400000);
+
+    if (diffMins < 1) return "Just now";
+    if (diffMins < 60) return `${diffMins}m ago`;
+    if (diffHours < 24) return `${diffHours}h ago`;
+    if (diffDays < 7) return `${diffDays}d ago`;
+    return new Intl.DateTimeFormat("en-US", {
+      month: "short",
+      day: "numeric",
+    }).format(new Date(timestamp));
+  };
 
   const formattedResult = result
     ? formatCurrency(result.converted, result.to)
@@ -220,7 +245,7 @@ export function CurrencyConverter() {
                 )}
               </div>
               <div className="flex items-center gap-2 text-text-muted">
-                <span>Updated {formatRelativeTime(result.timestamp)}</span>
+                <span>Updated {isClient ? formatRelativeTime(result.timestamp) : "..."}</span>
                 {error && (
                   <span className="flex items-center gap-1 text-error">
                     <AlertCircle className="h-3.5 w-3.5" />
@@ -262,7 +287,7 @@ export function CurrencyConverter() {
                     return (
                       <>
                         <path
-                          d={`M0,${history.map((p, _i) => 100 - ((p.rate - minRate) / range) * 80 + 10).join(" L")}`}
+                          d={`M0,${history.map((p, i) => 100 - ((p.rate - minRate) / range) * 80 + 10).join(" L")}`}
                           stroke="var(--color-accent-cool)"
                           strokeWidth="1.5"
                           fill="none"
@@ -311,7 +336,7 @@ export function CurrencyConverter() {
                     </span>
                   </div>
                   <span className="text-xs text-text-muted">
-                    {formatRelativeTime(entry.timestamp)}
+                    {isClient ? formatRelativeTime(entry.timestamp) : "..."}
                   </span>
                 </div>
               ));
