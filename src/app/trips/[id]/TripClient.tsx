@@ -1,12 +1,12 @@
 "use client";
 
-import { Loader2, AlertTriangle } from "lucide-react";
+import { AlertTriangle, Loader2 } from "lucide-react";
 import { notFound } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ResearchDrawer } from "@/components/travel/ResearchDrawer";
 import { TripTimeline } from "@/components/travel/TripTimeline";
-import { TripHeader, TripMap, TripSidebar } from "./TripComponents";
 import type { Trip } from "@/lib/domain/trip";
+import { TripHeader, TripMap, TripSidebar } from "./TripComponents";
 
 interface TripClientProps {
   tripId: string;

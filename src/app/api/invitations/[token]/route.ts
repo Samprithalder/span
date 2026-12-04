@@ -1,8 +1,8 @@
-import { NextRequest, NextResponse } from "next/server";
-import { getDb, schema } from "@/lib/db/client";
-import { eq, and } from "drizzle-orm";
-import { invitations, tripCollaborators, users, trips } from "@/lib/db/schema";
 import { createHash } from "crypto";
+import { and, eq } from "drizzle-orm";
+import { type NextRequest, NextResponse } from "next/server";
+import { getDb, schema } from "@/lib/db/client";
+import { invitations, tripCollaborators, trips, users } from "@/lib/db/schema";
 
 function hashToken(token: string): string {
   return createHash("sha256").update(token).digest("hex");

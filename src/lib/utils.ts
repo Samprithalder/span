@@ -41,8 +41,8 @@ export function formatTime(date: string | Date): string {
   }).format(d);
 }
 
-export function formatRelativeTime(date: string | Date): string {
-  const d = typeof date === "string" ? new Date(date) : date;
+export function formatRelativeTime(date: string | Date | number): string {
+  const d = typeof date === "string" ? new Date(date) : typeof date === "number" ? new Date(date) : date;
   const now = new Date();
   const diffMs = now.getTime() - d.getTime();
   const diffMins = Math.floor(diffMs / 60000);

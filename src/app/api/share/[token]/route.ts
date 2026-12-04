@@ -1,8 +1,8 @@
-import { NextRequest, NextResponse } from "next/server";
-import { getDb, schema } from "@/lib/db/client";
-import { eq, and, isNull, asc, desc } from "drizzle-orm";
-import { shareTokens, trips, destinations, transports, accommodations, activities, researchItems, tripCollaborators } from "@/lib/db/schema";
 import { createHash } from "crypto";
+import { and, asc, desc, eq, isNull } from "drizzle-orm";
+import { type NextRequest, NextResponse } from "next/server";
+import { getDb, schema } from "@/lib/db/client";
+import { accommodations, activities, destinations, researchItems, shareTokens, transports, tripCollaborators, trips } from "@/lib/db/schema";
 
 function hashToken(token: string): string {
   return createHash("sha256").update(token).digest("hex");

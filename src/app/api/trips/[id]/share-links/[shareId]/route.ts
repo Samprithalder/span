@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from "next/server";
+import { and, eq } from "drizzle-orm";
+import { type NextRequest, NextResponse } from "next/server";
+import { isDemoMode, requireTripAccess } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db/client";
-import { eq, and } from "drizzle-orm";
-import { requireTripAccess, isDemoMode } from "@/lib/auth";
 import { shareTokens } from "@/lib/db/schema";
 
 function errorResponse(message: string, status: number, details?: unknown) {

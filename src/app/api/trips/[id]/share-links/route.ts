@@ -1,11 +1,11 @@
-import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
 import { createId } from "@paralleldrive/cuid2";
-import { getDb, schema } from "@/lib/db/client";
-import { eq, and, desc } from "drizzle-orm";
-import { requireTripAccess, isDemoMode } from "@/lib/auth";
-import { shareTokens } from "@/lib/db/schema";
 import { createHash } from "crypto";
+import { and, desc, eq } from "drizzle-orm";
+import { type NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { isDemoMode, requireTripAccess } from "@/lib/auth";
+import { getDb, schema } from "@/lib/db/client";
+import { shareTokens } from "@/lib/db/schema";
 
 const CreateShareLinkSchema = z.object({
   expiresInDays: z.number().int().min(1).max(365).optional(),

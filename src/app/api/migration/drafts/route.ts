@@ -1,7 +1,6 @@
-import { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
-import { getLocalStorageDrafts } from "@/lib/migration/m1-to-m2";
-import { M1TripSchema } from "@/lib/migration/m1-to-m2";
+import { getLocalStorageDrafts, M1TripSchema } from "@/lib/migration/m1-to-m2";
 
 function errorResponse(message: string, status: number, details?: unknown) {
   return NextResponse.json(

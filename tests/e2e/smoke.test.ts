@@ -8,7 +8,8 @@ test.describe("Span M1 Smoke Tests", () => {
 
   test("home page loads with hero and globe", async ({ page }) => {
     await expect(page.locator("h1")).toContainText("Plan trips visually");
-    await expect(page.locator('[data-testid="canvas"], [data-testid="globe"]')).toBeVisible();
+    // Globe renders a canvas element
+    await expect(page.locator("canvas")).toBeVisible();
     await expect(page.locator("text=Start a new trip")).toBeVisible();
   });
 

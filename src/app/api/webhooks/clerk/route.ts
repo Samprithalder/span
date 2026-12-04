@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from "next/server";
 import { headers } from "next/headers";
-import { verifyClerkWebhook, handleClerkWebhook, isWebhookProcessed, markWebhookProcessed } from "@/lib/auth/webhooks";
+import { type NextRequest, NextResponse } from "next/server";
+import { handleClerkWebhook, isWebhookProcessed, markWebhookProcessed, verifyClerkWebhook } from "@/lib/auth/webhooks";
 
 /**
  * POST /api/webhooks/clerk

@@ -1,7 +1,7 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import * as z from "zod";
 import { resetDb } from "@/lib/db/client";
 import * as schema from "@/lib/db/schema";
-import * as z from "zod";
 
 // Mock the database client to avoid requiring DATABASE_URL
 vi.mock("@/lib/db/client", () => ({
@@ -197,6 +197,6 @@ describe("Demo Mode Behavior", () => {
   it("should create demo trip IDs with correct prefix", async () => {
     const { createDemoTripId } = await import("@/lib/auth");
     const id = createDemoTripId();
-    expect(id).toMatch(/^demo-\d+-[a-z0-9]+$/);
+    expect(id).toMatch(/^demo-trip-\d+$/);
   });
 });

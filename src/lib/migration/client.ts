@@ -1,6 +1,6 @@
 "use client";
 
-import { M1Trip } from "./m1-to-m2";
+import type { M1Trip } from "./m1-to-m2";
 
 /**
  * Client-side migration utilities

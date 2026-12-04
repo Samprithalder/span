@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowDown, CheckCircle, X, Loader2, AlertCircle, Trash2, Download } from "lucide-react";
-import { useState, useEffect } from "react";
+import { AlertCircle, ArrowDown, CheckCircle, Download, Loader2, Trash2, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
-import { getDraftPreviews, migrateDrafts, confirmMigration, DraftPreview } from "@/lib/migration/client";
+import { confirmMigration, type DraftPreview, getDraftPreviews, migrateDrafts } from "@/lib/migration/client";
 
 export function MigrationBanner() {
   const [drafts, setDrafts] = useState<DraftPreview[]>([]);

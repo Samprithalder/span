@@ -1,9 +1,9 @@
-import { NextRequest, NextResponse } from "next/server";
+import { asc, desc, eq } from "drizzle-orm";
+import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { canViewTrip, isDemoMode, requireTripAccess } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db/client";
 import { trips } from "@/lib/db/schema";
-import { eq, desc, asc } from "drizzle-orm";
-import { requireTripAccess, isDemoMode, canViewTrip } from "@/lib/auth";
 
 // Request validation schemas
 const UpdateTripSchema = z.object({
@@ -62,7 +62,13 @@ export async function GET(
     if (user) {
       const access = await canViewTrip(id, user.id);
       hasAccess = access.hasAccess;
-      trip = access.trip;
+      if (access.trip) {
+        // Fetch full trip object for response
+        const fullTrip = await db.query.trips.findFirst({
+          where: (t, { eq }) => eq(t.id, id),
+        });
+        trip = fullTrip ?? null;
+      }
     }
 
     if (!hasAccess || !trip) {

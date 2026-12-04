@@ -1,10 +1,10 @@
-import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
-import { getDb, schema } from "@/lib/db/client";
-import { eq, desc, asc } from "drizzle-orm";
-import { requireTripAccess, isDemoMode } from "@/lib/auth";
-import { destinations, transports, accommodations, activities, researchItems } from "@/lib/db/schema";
 import { createId } from "@paralleldrive/cuid2";
+import { asc, desc, eq } from "drizzle-orm";
+import { type NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { isDemoMode, requireTripAccess } from "@/lib/auth";
+import { getDb, schema } from "@/lib/db/client";
+import { accommodations, activities, destinations, researchItems, transports } from "@/lib/db/schema";
 
 // Request validation schemas
 const AddDestinationSchema = z.object({

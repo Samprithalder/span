@@ -47,19 +47,18 @@ vi.mock("maplibre-gl", () => ({
   },
 }));
 
-// Mock localStorage
+// Mock localStorage with actual storage
+const localStorageStore: Record<string, string> = {
+  "span-trips": "[]",
+  "span-currency-history": "[]",
+  "span-research-history": "[]",
+};
+
 const localStorageMock = {
-  getItem: vi.fn((key: string) => {
-    const data: Record<string, string> = {
-      "span-trips": "[]",
-      "span-currency-history": "[]",
-      "span-research-history": "[]",
-    };
-    return data[key] || null;
-  }),
-  setItem: vi.fn(),
-  removeItem: vi.fn(),
-  clear: vi.fn(),
+  getItem: vi.fn((key: string) => localStorageStore[key] || null),
+  setItem: vi.fn((key: string, value: string) => { localStorageStore[key] = value; }),
+  removeItem: vi.fn((key: string) => { delete localStorageStore[key]; }),
+  clear: vi.fn(() => { Object.keys(localStorageStore).forEach(k => delete localStorageStore[k]); }),
 };
 Object.defineProperty(window, "localStorage", { value: localStorageMock });
 

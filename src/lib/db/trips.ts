@@ -1,11 +1,31 @@
 import { createId } from "@paralleldrive/cuid2";
+import { createHash } from "crypto";
 import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
 import { getDb, schema } from "./client";
 import { accommodations, activities, destinations, researchItems, shareTokens, transports, tripCollaborators, trips } from "./schema";
-import { createHash } from "crypto";
 
-function hashToken(token: string): string {
+export function hashToken(token: string): string {
   return createHash("sha256").update(token).digest("hex");
+}
+
+export function generateShareToken(): string {
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  const base64url = btoa(String.fromCharCode(...bytes))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=/g, "");
+  return `span_share_${base64url}`;
+}
+
+export function generateInvitationToken(): string {
+  const bytes = new Uint8Array(24);
+  crypto.getRandomValues(bytes);
+  const base64url = btoa(String.fromCharCode(...bytes))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=/g, "");
+  return `span_invite_${base64url}`;
 }
 
 // ============================================================================

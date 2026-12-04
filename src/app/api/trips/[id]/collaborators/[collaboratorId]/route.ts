@@ -1,9 +1,9 @@
-import { NextRequest, NextResponse } from "next/server";
+import { and, eq } from "drizzle-orm";
+import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { isDemoMode, requireTripAccess } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db/client";
-import { eq, and } from "drizzle-orm";
-import { requireTripAccess, isDemoMode } from "@/lib/auth";
-import { tripCollaborators, invitations } from "@/lib/db/schema";
+import { invitations, tripCollaborators } from "@/lib/db/schema";
 
 const UpdateCollaboratorSchema = z.object({
   role: z.enum(["editor", "viewer"]),

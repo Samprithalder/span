@@ -1,7 +1,7 @@
+import { eq } from "drizzle-orm";
 import { Webhook } from "svix";
 import { getDb, schema } from "@/lib/db/client";
-import { eq } from "drizzle-orm";
-import { users, trips, tripCollaborators, shareTokens } from "@/lib/db/schema";
+import { shareTokens, tripCollaborators, trips, users } from "@/lib/db/schema";
 
 export interface ClerkWebhookEvent {
   type: string;

@@ -1,11 +1,10 @@
-import { NextRequest, NextResponse } from "next/server";
+import { and, eq } from "drizzle-orm";
+import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db/client";
-import { eq, and } from "drizzle-orm";
 import { trips } from "@/lib/db/schema";
-import { createTripFromM1 } from "@/lib/migration/m1-to-m2";
-import { M1TripSchema } from "@/lib/migration/m1-to-m2";
+import { createTripFromM1, M1TripSchema } from "@/lib/migration/m1-to-m2";
 
 const ImportDraftsSchema = z.object({
   draftIds: z.array(z.string()).min(1),

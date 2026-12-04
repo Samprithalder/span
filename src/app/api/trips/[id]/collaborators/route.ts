@@ -1,11 +1,11 @@
-import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
 import { createId } from "@paralleldrive/cuid2";
-import { getDb, schema } from "@/lib/db/client";
-import { eq, and } from "drizzle-orm";
-import { requireTripAccess, isDemoMode } from "@/lib/auth";
-import { tripCollaborators, invitations, users } from "@/lib/db/schema";
 import { createHash } from "crypto";
+import { and, eq } from "drizzle-orm";
+import { type NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { isDemoMode, requireTripAccess } from "@/lib/auth";
+import { getDb, schema } from "@/lib/db/client";
+import { invitations, tripCollaborators, users } from "@/lib/db/schema";
 
 const InviteCollaboratorSchema = z.object({
   email: z.string().email(),
@@ -79,7 +79,7 @@ export async function POST(
     }
 
     // Check if user already exists in our database
-    let invitee = await db.query.users.findFirst({
+    const invitee = await db.query.users.findFirst({
       where: (u, { eq }) => eq(u.email, normalizedEmail),
     });
 

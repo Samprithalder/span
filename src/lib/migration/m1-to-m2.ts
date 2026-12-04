@@ -1,6 +1,6 @@
+import { createId } from "@paralleldrive/cuid2";
 import { z } from "zod";
 import { getDb, schema } from "@/lib/db/client";
-import { createId } from "@paralleldrive/cuid2";
 
 // M1 Trip schema (localStorage format)
 const M1DestinationSchema = z.object({
@@ -109,8 +109,8 @@ export const M1TripSchema = z.object({
   })).default([]),
   createdAt: z.string().datetime(),
   updatedAt: z.string().datetime(),
-  shareToken: z.string().optional(),
-  shareExpiresAt: z.string().datetime().optional(),
+  shareToken: z.string().nullable().optional(),
+  shareExpiresAt: z.string().datetime().nullable().optional(),
 });
 
 export type M1Trip = z.infer<typeof M1TripSchema>;

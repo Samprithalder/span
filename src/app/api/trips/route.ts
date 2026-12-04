@@ -1,9 +1,9 @@
-import { NextRequest, NextResponse } from "next/server";
+import { desc, eq } from "drizzle-orm";
+import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { createDemoTripId, DEMO_USER_ID, getCurrentUser, isDemoMode } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db/client";
 import { trips } from "@/lib/db/schema";
-import { eq, desc } from "drizzle-orm";
-import { getCurrentUser, isDemoMode, DEMO_USER_ID, createDemoTripId } from "@/lib/auth";
 
 // Request validation schemas
 const CreateTripSchema = z.object({

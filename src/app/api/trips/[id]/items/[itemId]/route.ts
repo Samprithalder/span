@@ -1,9 +1,9 @@
-import { NextRequest, NextResponse } from "next/server";
+import { and, asc, desc, eq } from "drizzle-orm";
+import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { isDemoMode, requireTripAccess } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db/client";
-import { eq, and, desc, asc } from "drizzle-orm";
-import { requireTripAccess, isDemoMode } from "@/lib/auth";
-import { destinations, transports, accommodations, activities, researchItems } from "@/lib/db/schema";
+import { accommodations, activities, destinations, researchItems, transports } from "@/lib/db/schema";
 
 // Update schemas for each item type
 const UpdateDestinationSchema = z.object({
