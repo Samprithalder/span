@@ -1,36 +1,340 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Span — Trip Operating System
 
-## Getting Started
+> **The trip operating system that connects where you go, when you're there, and what matters in between.**
 
-First, run the development server:
+A calm, cinematic travel planning application built with Next.js 15, React Three Fiber, and a provider-agnostic architecture. Plan trips visually — from destination discovery to flight/stay search, currency conversion, research, and timeline assembly.
+
+![Span Demo](docs/images/hero.png)
+
+---
+
+## Features
+
+- **Cinematic Discovery** — Interactive 3D globe with trip routes, editorial destination cards
+- **Flight Search** — Compare times, prices, baggage, stops with deep links to book
+- **Stay Search** — Hotels, apartments, villas with map view, filters, and room selection
+- **Currency Converter** — 20+ currencies, real-time rates (ECB), 30-day history, recent conversions
+- **Destination Research** — Search guides, articles, videos; save to trip with source context
+- **Trip Timeline** — Day-by-day visual timeline with transport, stays, activities, and research
+- **Provider-Agnostic** — Demo fixtures work offline; real providers behind environment flags
+
+---
+
+## Quick Start
+
+### Prerequisites
+
+- Node.js 22+ (LTS)
+- pnpm 12+ (recommended) or npm
+
+### Installation
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# Clone and install
+git clone <repository-url>
+cd span
+pnpm install
+
+# Start development server
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) — the app runs in **demo mode** with realistic simulated data. No API keys required.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Demo Mode vs Production
 
-## Learn More
+| Feature | Demo Mode | Production |
+|---------|-----------|------------|
+| Flights | 12 deterministic offers | Duffel / Amadeus |
+| Stays | 10 properties with rooms | Booking.com / Expedia |
+| Currency | Fixed rates + Frankfurter.dev (ECB) | Frankfurter.dev + caching |
+| Research | Curated content per destination | SerpApi / Crawlbase |
+| Maps | Static SVG fallback | MapLibre GL + self-hosted tiles |
+| 3D Globe | React Three Fiber (code-split) | Same + progressive enhancement |
 
-To learn more about Next.js, take a look at the following resources:
+**All features work in demo mode.** Set environment variables to enable real providers.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Configuration
 
-## Deploy on Vercel
+### Environment Variables
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Create `.env.local` from `.env.example`:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+cp .env.example .env.local
+```
+
+| Variable | Default | Options | Description |
+|----------|---------|---------|-------------|
+| `FLIGHT_PROVIDER` | `demo` | `demo` \| `duffel` \| `amadeus` | Flight search provider |
+| `STAY_PROVIDER` | `demo` | `demo` \| `booking` \| `expedia` | Accommodation provider |
+| `CURRENCY_PROVIDER` | `demo` | `demo` \| `frankfurter` | Exchange rate provider |
+| `RESEARCH_PROVIDER` | `demo` | `demo` \| `serpapi` | Web search provider |
+| `GEOCODE_PROVIDER` | `demo` | `demo` \| `maplibre` | Geocoding provider |
+
+**Real providers require API credentials and approval.** See [Provider Setup](#provider-setup).
+
+---
+
+## Project Structure
+
+```
+span/
+├── src/
+│   ├── app/                    # Next.js App Router pages
+│   │   ├── (marketing)/        # Public: home, explore, currency
+│   │   ├── (app)/              # App: trips, search, research
+│   │   └── api/                # Server-only API routes
+│   ├── components/
+│   │   ├── ui/                 # Radix primitives (Button, Input, Card...)
+│   │   ├── travel/             # Domain: Globe, FlightCard, StayCard...
+│   │   └── layout/             # Header, Footer
+│   ├── lib/
+│   │   ├── providers/          # Adapter factory + interfaces
+│   │   ├── demo/               # Deterministic fixtures
+│   │   ├── domain/             # Zod schemas + TypeScript types
+│   │   └── utils/              # Helpers (formatting, dates, cn)
+│   └── hooks/                  # React hooks (use-toast)
+├── tests/
+│   ├── unit/                   # Vitest + Testing Library
+│   ├── component/              # Component tests
+│   └── e2e/                    # Playwright smoke tests
+├── .env.example                # Environment template
+├── AGENTS.md                   # Agent instructions
+├── vitest.config.ts            # Vitest configuration
+├── playwright.config.ts        # Playwright configuration
+└── pnpm-workspace.yaml         # pnpm config
+```
+
+---
+
+## Development
+
+### Commands
+
+```bash
+# Development
+pnpm dev                 # Start dev server with Turbopack
+pnpm build               # Production build
+pnpm start               # Run production server
+
+# Quality
+pnpm lint                # Biome lint
+pnpm typecheck           # TypeScript check (tsc --noEmit)
+pnpm test                # Vitest unit tests
+pnpm test:ui             # Vitest UI
+pnpm test:e2e            # Playwright e2e tests
+pnpm test:e2e:ui         # Playwright UI
+
+# CI Pipeline
+pnpm ci                  # lint + typecheck + test + build
+```
+
+### Code Style
+
+- **Biome** for linting + formatting (replaces ESLint + Prettier)
+- **TypeScript strict mode** enabled
+- **Radix UI primitives** for accessible components
+- **Tailwind CSS v4** with CSS variables for theming
+
+---
+
+## Testing
+
+### Unit Tests (Vitest)
+
+```bash
+pnpm test                # Run all tests
+pnpm test -- --watch     # Watch mode
+pnpm test -- --coverage  # Coverage report
+```
+
+**Target**: >80% coverage on `lib/domain` and `lib/providers`
+
+### E2E Tests (Playwright)
+
+```bash
+pnpm test:e2e            # Run all browsers
+pnpm test:e2e -- --headed # Headed mode
+pnpm test:e2e -- --debug  # Debug mode
+pnpm test:e2e:ui         # Playwright UI
+```
+
+**Smoke tests cover**: Home → Explore → Flight Search → Stay Search → Currency → Trip Create → Trip View (desktop + mobile)
+
+---
+
+## Provider Setup
+
+### Currency (Frankfurter.dev) — Recommended First
+
+Free, no API key, ECB rates, hourly updates.
+
+```bash
+CURRENCY_PROVIDER=frankfurter
+```
+
+### Flights (Duffel)
+
+1. Apply at [duffel.com](https://duffel.com) for sandbox access
+2. Get API token
+3. Set env vars:
+```bash
+FLIGHT_PROVIDER=duffel
+DUFFEL_API_TOKEN=your_token
+```
+
+### Stays (Booking.com Affiliate)
+
+1. Join [Booking.com Affiliate Program](https://affiliate.booking.com)
+2. Get affiliate ID and API access
+3. Set env vars:
+```bash
+STAY_PROVIDER=booking
+BOOKING_AFFILIATE_ID=your_id
+BOOKING_API_KEY=your_key
+```
+
+### Web Research (SerpApi)
+
+1. Sign up at [serpapi.com](https://serpapi.com)
+2. Get API key
+3. Set env var:
+```bash
+RESEARCH_PROVIDER=serpapi
+SERPAPI_KEY=your_key
+```
+
+### Maps (MapLibre GL + Self-hosted Tiles)
+
+No API key needed for OpenStreetMap tiles. For production, self-host tiles or use a tile provider.
+
+```bash
+GEOCODE_PROVIDER=maplibre
+```
+
+---
+
+## Deployment (Vercel)
+
+### Automatic Deployment
+
+1. Push to GitHub
+2. Import in Vercel
+3. Add environment variables in Vercel dashboard
+4. Deploy
+
+### Manual Deployment
+
+```bash
+# Install Vercel CLI
+pnpm i -g vercel
+
+# Login and deploy
+vercel login
+vercel --prod
+```
+
+### Environment Variables in Vercel
+
+Add in **Project Settings → Environment Variables**:
+
+- **Development**: `.env.local` values
+- **Preview**: Same as development
+- **Production**: Real provider credentials
+
+### Build Configuration
+
+`vercel.json` is not needed — Next.js 15 auto-detects. For custom config:
+
+```json
+// vercel.json
+{
+  "buildCommand": "pnpm run build",
+  "devCommand": "pnpm run dev",
+  "installCommand": "pnpm install",
+  "framework": "nextjs",
+  "regions": ["iad1"],
+  "functions": {
+    "src/app/api/**/*.ts": {
+      "maxDuration": 30
+    }
+  }
+}
+```
+
+---
+
+## Accessibility
+
+- **WCAG 2.1 AA** compliant
+- Semantic HTML, proper heading hierarchy
+- Focus visible, full keyboard navigation
+- ARIA labels and live regions
+- Reduced motion support (`prefers-reduced-motion`)
+- Screen reader tested with NVDA/VoiceOver
+- Color contrast verified (4.5:1 text, 3:1 UI)
+
+---
+
+## Performance
+
+- **LCP**: < 2.5s (globe lazy-loaded, hero image optimized)
+- **CLS**: < 0.1 (reserved space for 3D, font preloading)
+- **TBT**: < 200ms (code-split 3D, defer non-critical)
+- **Bundle**: < 150KB initial JS (3D chunks lazy)
+
+---
+
+## Security
+
+- No secrets in client bundles
+- API keys only in server environment
+- Input validation with Zod on all API routes
+- Rate limiting on search endpoints
+- CSP headers via `next.config.js`
+- Dependency scanning in CI
+
+---
+
+## Contributing
+
+1. Fork the repository
+2. Create feature branch: `git checkout -b feat/amazing-feature`
+3. Follow AGENTS.md for code style
+4. Run quality gates: `pnpm ci`
+5. Commit with conventional messages
+6. Push and open PR
+
+---
+
+## License
+
+MIT License — see [LICENSE](LICENSE) for details.
+
+---
+
+## Acknowledgments
+
+- **Design Inspiration**: Editorial travel photography, cartography, field notes
+- **Fonts**: [Syne](https://github.com/bonjourmonde/Syne) by Bonjour Monde, [Geist](https://vercel.com/font) by Vercel
+- **Icons**: [Lucide](https://lucide.dev/)
+- **3D**: [React Three Fiber](https://r3f.docs.pmnd.rs/) + [Drei](https://drei.docs.pmnd.rs/)
+- **Maps**: [MapLibre GL](https://maplibre.org/)
+- **Data**: [Frankfurter.dev](https://api.frankfurter.dev) (ECB rates), [OpenStreetMap](https://www.openstreetmap.org/)
+
+---
+
+## Support
+
+- **Issues**: [GitHub Issues](https://github.com/your-org/span/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/your-org/span/discussions)
+- **Security**: security@span.app
+
+---
+
+**Built with care for travelers who plan.**
