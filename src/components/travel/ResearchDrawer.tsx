@@ -1,35 +1,31 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import { cn, formatRelativeTime } from "@/lib/utils";
 import {
-  Search,
-  Loader2,
+  AlertCircle,
   Bookmark,
   BookmarkCheck,
-  ExternalLink,
-  FileText,
   BookOpen,
-  MessageSquare,
-  PlayCircle,
-  ShieldCheck,
-  PenTool,
-  Star,
-  Clock,
-  Eye,
-  EyeOff,
   ChevronDown,
   ChevronUp,
-  AlertCircle,
+  Clock,
+  ExternalLink,
+  FileText,
+  Loader2,
+  MessageSquare,
+  PenTool,
+  PlayCircle,
+  Search,
+  ShieldCheck,
+  Star,
 } from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
-import { Card } from "@/components/ui/Card";
+import { useCallback, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { Separator } from "@/components/ui/Separator";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
-import { ResearchResult, ResearchSearchParams, RESEARCH_TYPE_LABELS, RESEARCH_TYPE_ICONS } from "@/lib/domain/research";
 import { getResearchProvider } from "@/lib/demo/research";
+import { RESEARCH_TYPE_LABELS, type ResearchResult, type ResearchSearchParams } from "@/lib/domain/research";
+import { cn, formatRelativeTime } from "@/lib/utils";
 
 const TYPE_ICONS = {
   article: FileText,
@@ -120,7 +116,7 @@ export function ResearchDrawer({
     search();
   }
 
-  const TYPE_COLORS: Record<ResearchResult["type"], string> = {
+  const _TYPE_COLORS: Record<ResearchResult["type"], string> = {
     article: "bg-blue-500/20 text-blue-400 border-blue-500/30",
     guide: "bg-green-500/20 text-green-400 border-green-500/30",
     forum: "bg-purple-500/20 text-purple-400 border-purple-500/30",
@@ -173,7 +169,6 @@ export function ResearchDrawer({
                 onKeyDown={handleKeyDown}
                 placeholder={destination ? "Refine search..." : "Search for travel info..."}
                 className="input-base pl-10"
-                autoFocus
               />
             </div>
             <Button variant="secondary" onClick={search} disabled={loading}>

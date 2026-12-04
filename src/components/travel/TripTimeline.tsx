@@ -1,35 +1,28 @@
 "use client";
 
-import { cn, formatDate, formatTime, calculateDuration, formatRelativeTime } from "@/lib/utils";
 import {
-  MapPin,
-  Plane,
-  Hotel,
-  Clock,
-  Calendar,
-  MapPin as MapPinIcon,
+  ArrowRightLeft,
   Bookmark,
-  Loader2,
   ChevronDown,
   ChevronUp,
-  MoreHorizontal,
-  ExternalLink,
-  Landmark,
-  Utensils,
-  Sparkles,
-  ArrowRightLeft,
-  Coffee,
-  Users,
   Circle,
+  Coffee,
+  ExternalLink,
+  Hotel,
+  Landmark,
+  MapPin,
+  MapPin as MapPinIcon,
+  Plane,
+  Sparkles,
+  Users,
+  Utensils,
 } from "lucide-react";
+import { useState } from "react";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
-import { Separator } from "@/components/ui/Separator";
-import { useState } from "react";
-import { Trip, TripActivity, TripTransport, TripAccommodation, TripResearch, ACTIVITY_TYPE_LABELS, RESEARCH_TYPE_LABELS } from "@/lib/domain/trip";
-import { FlightOffer } from "@/lib/domain/flight";
-import { StayProperty } from "@/lib/domain/stay";
+import { RESEARCH_TYPE_LABELS, type Trip, type TripActivity, type TripResearch, } from "@/lib/domain/trip";
+import { calculateDuration, cn, formatDate, formatRelativeTime, formatTime } from "@/lib/utils";
 
 interface TripTimelineProps {
   trip: Trip;
@@ -82,7 +75,7 @@ export function TripTimeline({
     if (!activitiesByDay.has(activity.day)) {
       activitiesByDay.set(activity.day, []);
     }
-    activitiesByDay.get(activity.day)!.push(activity);
+    activitiesByDay.get(activity.day)?.push(activity);
   });
 
   // Sort activities within each day by start time

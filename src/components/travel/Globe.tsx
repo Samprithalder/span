@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useRef, useEffect, Suspense } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls, Stars, Html } from "@react-three/drei";
+import { OrbitControls, Stars } from "@react-three/drei";
+import { Canvas, useThree } from "@react-three/fiber";
+import { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { cn } from "@/lib/utils";
 
@@ -44,9 +44,9 @@ const GlobeView = ({
     if (!globeRef.current) return;
 
     // Clear existing arcs
-    const existingArcs = globeRef.current.children.filter((child) => child.userData['isArc']);
+    const existingArcs = globeRef.current.children.filter((child) => child.userData.isArc);
     existingArcs.forEach((arc) => {
-      globeRef.current!.remove(arc);
+      globeRef.current?.remove(arc);
       if (arc instanceof THREE.Line) {
         arc.geometry.dispose();
         if (Array.isArray(arc.material)) {
@@ -79,7 +79,7 @@ const GlobeView = ({
 
       const line = new THREE.Line(geometry, material);
       line.userData = { isArc: true, tripId: trip.id };
-      globeRef.current!.add(line);
+      globeRef.current?.add(line);
 
       // Animate drawing
       let progress = 0;
@@ -88,21 +88,21 @@ const GlobeView = ({
         if (progress > 1) progress = 0;
         const drawnPoints = curve.getPoints(Math.floor(50 * progress));
         line.geometry.setFromPoints(drawnPoints);
-        const positionAttr = line.geometry.attributes['position'];
+        const positionAttr = line.geometry.attributes.position;
         if (positionAttr) positionAttr.needsUpdate = true;
         animationRef.current = requestAnimationFrame(animate);
       };
       animate();
     });
-  }, [trips]);
+  }, [trips, latLngToVector3]);
 
   // Add destination markers
   useMemo(() => {
     if (!globeRef.current) return;
 
-    const existingMarkers = globeRef.current.children.filter((child) => child.userData['isMarker']);
+    const existingMarkers = globeRef.current.children.filter((child) => child.userData.isMarker);
     existingMarkers.forEach((marker) => {
-      globeRef.current!.remove(marker);
+      globeRef.current?.remove(marker);
       if (marker instanceof THREE.Mesh) {
         marker.geometry.dispose();
         if (Array.isArray(marker.material)) {
@@ -128,10 +128,10 @@ const GlobeView = ({
         marker.position.copy(position);
         marker.userData = { isMarker: true, tripId: trip.id, city: dest.city };
         marker.lookAt(0, 0, 0);
-        globeRef.current!.add(marker);
+        globeRef.current?.add(marker);
       });
     });
-  }, [trips]);
+  }, [trips, latLngToVector3]);
 
   // Cleanup on unmount
   useEffect(() => {

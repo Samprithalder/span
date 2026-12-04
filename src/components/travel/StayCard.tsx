@@ -1,15 +1,13 @@
 "use client";
 
+import { Bookmark, Calendar, ChevronDown, ChevronUp, Loader2, MapPin, Star, Users } from "lucide-react";
 import Image from "next/image";
-import { cn, formatCurrency } from "@/lib/utils";
-import { MapPin, Star, Bookmark, Loader2, ChevronDown, ChevronUp, Calendar, Users } from "lucide-react";
+import { useState } from "react";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
-import { Separator } from "@/components/ui/Separator";
-import { useState } from "react";
-import { StayProperty, StayRoom } from "@/lib/domain/stay";
-import { AMENITY_ICONS, PROPERTY_TYPE_LABELS } from "@/lib/domain/stay";
+import { AMENITY_ICONS, PROPERTY_TYPE_LABELS, type StayProperty, } from "@/lib/domain/stay";
+import { cn, formatCurrency } from "@/lib/utils";
 
 interface StayCardProps {
   stay: StayProperty;
@@ -141,9 +139,7 @@ const AmenityIcon = ({ name }: { name: string }) => {
               );
             case "wind":
               return (
-                <>
-                  <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" />
-                </>
+                <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" />
               );
             case "elevator":
               return (

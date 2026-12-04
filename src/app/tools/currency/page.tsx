@@ -1,9 +1,8 @@
-import { Metadata } from "next";
+import { AlertCircle, Clock, Coins, Globe, History, TrendingUp } from "lucide-react";
+import type { Metadata } from "next";
 import { CurrencyConverter } from "@/components/travel/CurrencyConverter";
-import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { Coins, TrendingUp, History, Clock, Globe, AlertCircle } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Card } from "@/components/ui/Card";
 
 export const metadata: Metadata = {
   title: "Currency Converter",

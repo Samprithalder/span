@@ -1,17 +1,16 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { Building2, Calendar, Filter, Home, Hotel, Loader2, Mountain, Sparkles, Waves, X } from "lucide-react";
+import { useCallback, useState } from "react";
 import { StayCard } from "@/components/travel/StayCard";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
-import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
-import { Separator } from "@/components/ui/Separator";
-import { Loader2, Hotel, Calendar, Users, Filter, X, MapPin, Building2, Home, Waves, Mountain, TreePine, Sparkles } from "lucide-react";
-import { cn, formatDate } from "@/lib/utils";
+import type { StaySearchParams, StaySearchResult } from "@/lib/domain/stay";
 import { getStayProvider } from "@/lib/providers/factory";
-import { StaySearchParams, StaySearchResult } from "@/lib/domain/stay";
+import { cn, formatDate } from "@/lib/utils";
 
 const PROPERTY_TYPES = [
   { value: "hotel", label: "Hotel", icon: Building2 },
@@ -222,7 +221,7 @@ export default function StaySearchPage() {
                   <div className="grid grid-cols-2 gap-2">
                     <div>
                       <label className="label-base">Guests</label>
-                      <Select value={String(params.guests)} onValueChange={(v) => setParams((p) => ({ ...p, guests: parseInt(v) }))} triggerClassName="w-full">
+                      <Select value={String(params.guests)} onValueChange={(v) => setParams((p) => ({ ...p, guests: parseInt(v, 10) }))} triggerClassName="w-full">
                         <SelectTrigger>
                           <SelectValue placeholder="Guests" />
                         </SelectTrigger>
@@ -235,7 +234,7 @@ export default function StaySearchPage() {
                     </div>
                     <div>
                       <label className="label-base">Rooms</label>
-                      <Select value={String(params.rooms)} onValueChange={(v) => setParams((p) => ({ ...p, rooms: parseInt(v) }))} triggerClassName="w-full">
+                      <Select value={String(params.rooms)} onValueChange={(v) => setParams((p) => ({ ...p, rooms: parseInt(v, 10) }))} triggerClassName="w-full">
                         <SelectTrigger>
                           <SelectValue placeholder="Rooms" />
                         </SelectTrigger>
@@ -268,13 +267,13 @@ export default function StaySearchPage() {
                             type="number"
                             placeholder="Min"
                             value={params.minPrice || ""}
-                            onChange={(e) => setParams((p) => ({ ...p, minPrice: e.target.value ? parseInt(e.target.value) : undefined }))}
+                            onChange={(e) => setParams((p) => ({ ...p, minPrice: e.target.value ? parseInt(e.target.value, 10) : undefined }))}
                           />
                           <Input
                             type="number"
                             placeholder="Max"
                             value={params.maxPrice || ""}
-                            onChange={(e) => setParams((p) => ({ ...p, maxPrice: e.target.value ? parseInt(e.target.value) : undefined }))}
+                            onChange={(e) => setParams((p) => ({ ...p, maxPrice: e.target.value ? parseInt(e.target.value, 10) : undefined }))}
                           />
                         </div>
                       </div>

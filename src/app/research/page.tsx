@@ -1,15 +1,14 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
-import { ResearchDrawer } from "@/components/travel/ResearchDrawer";
-import { Card } from "@/components/ui/Card";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
+import { Bookmark, BookmarkCheck, BookOpen, ChevronDown, ChevronUp, Clock, ExternalLink, FileText, Globe, Loader2, MessageSquare, PenTool, PlayCircle, Search, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { Search, Loader2, Bookmark, BookmarkCheck, Globe, FileText, BookOpen, MessageSquare, PlayCircle, ShieldCheck, PenTool, Star, Sparkles, ChevronUp, ChevronDown, Clock, ExternalLink } from "lucide-react";
-import { cn, formatRelativeTime } from "@/lib/utils";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Input } from "@/components/ui/Input";
 import { getResearchProvider } from "@/lib/demo/research";
-import { ResearchSearchParams, ResearchResult, RESEARCH_TYPE_LABELS, RESEARCH_TYPE_ICONS } from "@/lib/domain/research";
+import { RESEARCH_TYPE_LABELS, type ResearchResult, type ResearchSearchParams } from "@/lib/domain/research";
+import { cn, formatRelativeTime } from "@/lib/utils";
 
 const RESEARCH_TYPES = [
   { value: "all", label: "All", icon: Sparkles },
@@ -85,7 +84,7 @@ export default function ResearchPage() {
     setQuery("");
   };
 
-  const TYPE_COLORS: Record<ResearchResult["type"], string> = {
+  const _TYPE_COLORS: Record<ResearchResult["type"], string> = {
     article: "bg-blue-500/20 text-blue-400 border-blue-500/30",
     guide: "bg-green-500/20 text-green-400 border-green-500/30",
     forum: "bg-purple-500/20 text-purple-400 border-purple-500/30",
@@ -95,7 +94,7 @@ export default function ResearchPage() {
     review: "bg-yellow-500/20 text-yellow-400 border-yellow-500/30",
   };
 
-  const TYPE_ICONS = {
+  const _TYPE_ICONS = {
     article: FileText,
     guide: BookOpen,
     forum: MessageSquare,

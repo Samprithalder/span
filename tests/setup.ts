@@ -1,6 +1,6 @@
 import "@testing-library/jest-dom";
-import { vi, beforeAll, afterAll } from "vitest";
 import React from "react";
+import { afterAll, beforeAll, vi } from "vitest";
 
 // Mock next/navigation
 vi.mock("next/navigation", () => ({
@@ -41,7 +41,6 @@ vi.mock("@react-three/drei", () => ({
 // Mock maplibre-gl
 vi.mock("maplibre-gl", () => ({
   default: class Map {
-    constructor() {}
     addControl = vi.fn();
     on = vi.fn();
     remove = vi.fn();

@@ -1,17 +1,16 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { ArrowRightLeft, Calendar, Filter, Loader2, Plane, X } from "lucide-react";
+import { useCallback, useState } from "react";
 import { FlightCard } from "@/components/travel/FlightCard";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
-import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
-import { Separator } from "@/components/ui/Separator";
-import { Loader2, Plane, Calendar, Users, ChevronLeft, ChevronRight, Filter, X, MapPin, ArrowRightLeft } from "lucide-react";
-import { cn, formatDate } from "@/lib/utils";
+import type { FlightSearchParams, FlightSearchResult } from "@/lib/domain/flight";
 import { getFlightProvider } from "@/lib/providers/factory";
-import { FlightSearchParams, FlightSearchResult } from "@/lib/domain/flight";
+import { formatDate } from "@/lib/utils";
 
 const CABIN_OPTIONS = [
   { value: "economy", label: "Economy" },
@@ -205,7 +204,7 @@ export default function FlightSearchPage() {
                   <div className="grid grid-cols-2 gap-2">
                     <div>
                       <label className="label-base">Passengers</label>
-                      <Select value={String(params.passengers)} onValueChange={(v) => setParams((p) => ({ ...p, passengers: parseInt(v) }))} triggerClassName="w-full">
+                      <Select value={String(params.passengers)} onValueChange={(v) => setParams((p) => ({ ...p, passengers: parseInt(v, 10) }))} triggerClassName="w-full">
                         <SelectTrigger>
                           <SelectValue placeholder="Passengers" />
                         </SelectTrigger>

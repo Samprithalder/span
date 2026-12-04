@@ -1,7 +1,6 @@
 import { z } from "zod";
-import { FlightOfferSchema } from "./flight";
-import { StayProperty, StayRoom } from "./stay";
 import { CurrencyConvertResultSchema } from "./currency";
+import { FlightOfferSchema } from "./flight";
 
 export const TripDestinationSchema = z.object({
   id: z.string(),

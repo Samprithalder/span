@@ -1,8 +1,7 @@
 "use client";
 
+import { Code, Globe, Mail, MessageSquare } from "lucide-react";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
-import { Globe, Mail, MessageSquare, Code } from "lucide-react";
 
 const FOOTER_LINKS = {
   product: [

@@ -1,12 +1,12 @@
 "use client";
 
 import {
+  MutationCache,
+  QueryCache,
   QueryClient,
   QueryClientProvider,
-  QueryCache,
-  MutationCache,
 } from "@tanstack/react-query";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "@/hooks/use-toast";
 
 export function QueryProvider({ children }: { children: React.ReactNode }) {
@@ -34,7 +34,7 @@ export function QueryProvider({ children }: { children: React.ReactNode }) {
           onError: (error, _variables, _context, mutation) => {
             // Show toast for mutation errors unless handled locally
             const meta = mutation.options?.meta as Record<string, unknown> | undefined;
-            const showErrorToast = meta ? meta['showErrorToast'] : undefined;
+            const showErrorToast = meta ? meta.showErrorToast : undefined;
             const showError = showErrorToast !== false;
             if (showError) {
               toast({

@@ -1,4 +1,4 @@
-import { CurrencyRate, CurrencyConvertResult, CurrencyHistoryResult, CurrencyHistoryPoint, CurrencyProvider, MajorCurrencyCode } from "@/lib/domain/currency";
+import type { CurrencyConvertResult, CurrencyHistoryPoint, CurrencyHistoryResult, CurrencyProvider, CurrencyRate, } from "@/lib/domain/currency";
 
 // Fixed demo rates (as of 2026-12-04, relative to USD)
 const DEMO_RATES: Record<string, number> = {
@@ -170,7 +170,7 @@ export const frankfurterProvider: CurrencyProvider = {
 };
 
 export function getCurrencyProvider(): CurrencyProvider {
-  const provider = process.env['CURRENCY_PROVIDER'] || "demo";
+  const provider = process.env.CURRENCY_PROVIDER || "demo";
   switch (provider) {
     case "frankfurter":
       return frankfurterProvider;

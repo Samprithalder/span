@@ -1,14 +1,14 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { ArrowRight, Calendar, Loader2, MapPin, Sparkles, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
-import { Card } from "@/components/ui/Card";
+import { useCallback, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { Calendar, MapPin, Users, Loader2, ArrowRight, Sparkles, X } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Input } from "@/components/ui/Input";
+import type { TripCreateParams } from "@/lib/domain/trip";
 import { cn, formatDate } from "@/lib/utils";
-import { TripCreateParams } from "@/lib/domain/trip";
 
 const STEPS = [
   { id: "basics", label: "Basics", icon: Sparkles },

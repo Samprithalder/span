@@ -1,15 +1,13 @@
-import { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { TripTimeline } from "@/components/travel/TripTimeline";
-import { Globe } from "@/components/travel/Globe";
+import { Calendar, Clock, Download, Map, MapPin, Settings, Share2 } from "lucide-react";
+import type { Metadata } from "next";
 import { CurrencyConverter } from "@/components/travel/CurrencyConverter";
-import { ResearchDrawer } from "@/components/travel/ResearchDrawer";
-import { Card } from "@/components/ui/Card";
+import { Globe } from "@/components/travel/Globe";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { MapPin, Calendar, Clock, Share2, Download, ChevronLeft, ChevronRight, Map, Settings, Loader2 } from "lucide-react";
-import { cn, formatDate, formatTime } from "@/lib/utils";
-import { Trip } from "@/lib/domain/trip";
+import { Card } from "@/components/ui/Card";
+import type { Trip } from "@/lib/domain/trip";
+import { formatDate, } from "@/lib/utils";
+import { TripClient } from "./TripClient";
 
 interface TripPageProps {
   params: Promise<{ id: string }>;
@@ -19,9 +17,6 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: TripPageProps): Promise<Metadata> {
   const { id } = await params;
-  // Note: localStorage is not available during static generation
-  // This will return a generic title during static generation
-  // The actual title will be set client-side
   return {
     title: "Trip Details — Span",
     description: "View your trip details",
@@ -29,7 +24,7 @@ export async function generateMetadata({ params }: TripPageProps): Promise<Metad
   };
 }
 
-function TripHeader({ trip }: { trip: Trip }) {
+function _TripHeader({ trip }: { trip: Trip }) {
   const nights = Math.ceil(
     (new Date(trip.endDate).getTime() - new Date(trip.startDate).getTime()) / 86400000
   );
@@ -120,7 +115,7 @@ function TripHeader({ trip }: { trip: Trip }) {
   );
 }
 
-function TripMap({ trip }: { trip: Trip }) {
+function _TripMap({ trip }: { trip: Trip }) {
   return (
     <Card variant="default" className="overflow-hidden">
       <div className="p-4 border-b border-border flex items-center justify-between">
@@ -149,11 +144,11 @@ function TripMap({ trip }: { trip: Trip }) {
   );
 }
 
-function TripSidebar({ trip }: { trip: Trip }) {
-  const totalTransport = trip.transport.length;
-  const totalStays = trip.accommodations.length;
-  const totalActivities = trip.activities.length;
-  const totalResearch = trip.research.length;
+function _TripSidebar({ trip }: { trip: Trip }) {
+  const _totalTransport = trip.transport.length;
+  const _totalStays = trip.accommodations.length;
+  const _totalActivities = trip.activities.length;
+  const _totalResearch = trip.research.length;
 
   return (
     <div className="space-y-4">
@@ -173,9 +168,9 @@ function TripSidebar({ trip }: { trip: Trip }) {
           <h3 className="font-semibold text-text mb-4">Trip Summary</h3>
           <div className="grid grid-cols-2 gap-4">
             <StatCard icon={MapPin} label="Destinations" value={trip.destinations.length} />
-            <StatCard icon={Calendar} label="Transport" value={totalTransport} />
-            <StatCard icon={Clock} label="Activities" value={totalActivities} />
-            <StatCard icon={MapPin} label="Research" value={totalResearch} />
+            <StatCard icon={Calendar} label="Transport" value={trip.transport.length} />
+            <StatCard icon={Clock} label="Activities" value={trip.activities.length} />
+            <StatCard icon={MapPin} label="Research" value={trip.research.length} />
           </div>
         </div>
       </Card>
@@ -220,48 +215,5 @@ function StatCard({ icon: Icon, label, value }: { icon: any; label: string; valu
 
 export default async function TripPage({ params }: TripPageProps) {
   const { id } = await params;
-  const trips = JSON.parse(localStorage.getItem("span-trips") || "[]");
-  const trip = trips.find((t: Trip) => t.id === id);
-
-  if (!trip) {
-    notFound();
-  }
-
-  return (
-    <div className="min-h-screen bg-base">
-      <TripHeader trip={trip} />
-
-      <div className="container-content pb-16">
-        <div className="grid lg:grid-cols-4 gap-8">
-          {/* Main Content */}
-          <div className="lg:col-span-3 space-y-8">
-            {/* Timeline */}
-            <TripTimeline
-              trip={trip}
-              onAddActivity={(day) => console.log("Add activity to day", day)}
-              onAddTransport={() => console.log("Add transport")}
-              onAddAccommodation={() => console.log("Add accommodation")}
-            />
-
-            {/* Route Map */}
-            <TripMap trip={trip} />
-          </div>
-
-          {/* Sidebar */}
-          <div className="lg:col-span-1">
-            <div className="sticky top-24">
-              <TripSidebar trip={trip} />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Research Drawer */}
-      <ResearchDrawer
-        destination={trip.destinations[0]?.city}
-        tripId={trip.id}
-        open={false}
-      />
-    </div>
-  );
+  return <TripClient tripId={id} />;
 }

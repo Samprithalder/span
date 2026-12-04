@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 test.describe("Span M1 Smoke Tests", () => {
   test.beforeEach(async ({ page }) => {

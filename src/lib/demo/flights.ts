@@ -1,4 +1,4 @@
-import { FlightSearchResult, FlightSearchParams, FlightOffer, FlightSegment } from "@/lib/domain/flight";
+import type { FlightOffer, FlightSearchParams, FlightSearchResult, FlightSegment } from "@/lib/domain/flight";
 
 const CARRIERS = [
   { code: "BA", name: "British Airways" },
@@ -40,7 +40,7 @@ function randomCarrier() {
   return CARRIERS[Math.floor(Math.random() * CARRIERS.length)]!;
 }
 
-function randomAirport(exclude?: string) {
+function _randomAirport(exclude?: string) {
   const codes = Object.keys(AIRPORTS).filter((c) => c !== exclude);
   const code = codes[Math.floor(Math.random() * codes.length)];
   const fallbackKey = Object.keys(AIRPORTS)[0] ?? "JFK";
@@ -86,7 +86,7 @@ function generateOffer(params: FlightSearchParams, index: number): FlightOffer {
   const price = Math.round(basePrice * cabinMultiplier);
 
   const departureDate = new Date(`${params.departureDate}T${String(Math.floor(Math.random() * 12) + 6).padStart(2, "0")}:${String(Math.floor(Math.random() * 60)).padStart(2, "0")}:00`);
-  const isReturn = !!params.returnDate;
+  const _isReturn = !!params.returnDate;
 
   const segments: FlightSegment[] = [];
   let currentTime = departureDate;
@@ -152,7 +152,7 @@ export const demoFlightProvider = {
     };
   },
 
-  async getById(id: string): Promise<FlightOffer | null> {
+  async getById(_id: string): Promise<FlightOffer | null> {
     // In demo, we can't easily reconstruct, return null
     return null;
   },

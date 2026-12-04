@@ -1,7 +1,7 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
-  FlightSearchParamsSchema,
   FlightOfferSchema,
+  FlightSearchParamsSchema,
   FlightSegmentSchema,
 } from "@/lib/domain/flight";
 

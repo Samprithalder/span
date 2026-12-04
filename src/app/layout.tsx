@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Syne, Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Syne } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { ToastProvider, ToastViewport } from "@/components/ui/Toast";
+import { Header } from "@/components/layout/Header";
 import { QueryProvider } from "@/components/providers/QueryProvider";
+import { ToastProvider, ToastViewport } from "@/components/ui/Toast";
 
 const syne = Syne({
   subsets: ["latin"],

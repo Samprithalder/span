@@ -1,13 +1,13 @@
 "use client";
 
-import Link from "next/link";
+import { Bookmark, Clock, Loader2, MapPin } from "lucide-react";
 import Image from "next/image";
-import { cn, formatCurrency } from "@/lib/utils";
-import { Bookmark, MapPin, Clock, Loader2 } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
-import { useState } from "react";
+import { cn, formatCurrency } from "@/lib/utils";
 
 interface DestinationCardProps {
   image: string;

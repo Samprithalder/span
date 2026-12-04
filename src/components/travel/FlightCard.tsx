@@ -1,13 +1,13 @@
 "use client";
 
-import { cn, formatCurrency, formatTime, calculateDuration } from "@/lib/utils";
-import { Clock, MapPin, Loader2, Bookmark, ChevronDown, ChevronUp } from "lucide-react";
+import { Bookmark, ChevronDown, ChevronUp, Loader2, MapPin } from "lucide-react";
+import { useState } from "react";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
 import { Separator } from "@/components/ui/Separator";
-import { useState } from "react";
-import { FlightOffer, FlightSegment } from "@/lib/domain/flight";
+import type { FlightOffer, FlightSegment } from "@/lib/domain/flight";
+import { calculateDuration, cn, formatCurrency, formatTime } from "@/lib/utils";
 
 interface FlightCardProps {
   flight: FlightOffer;

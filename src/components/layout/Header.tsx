@@ -1,10 +1,9 @@
 "use client";
 
+import { Coins, Globe, Hotel, MapPin, Menu, Plane, Search, X } from "lucide-react";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
-import { Menu, X, MapPin, Plane, Hotel, Coins, Search, Globe } from "lucide-react";
-import { Button } from "@/components/ui/Button";
 import { useState } from "react";
+import { Button } from "@/components/ui/Button";
 
 const NAV_ITEMS = [
   { href: "/explore", label: "Explore", icon: Globe },

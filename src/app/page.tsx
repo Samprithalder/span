@@ -1,14 +1,12 @@
-import { Metadata } from "next";
+import { ArrowRight, Calendar, ChevronRight, Coins, Hotel, MapPin, Plane, Search, Sparkles } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import { Globe } from "@/components/travel/Globe";
 import { DestinationCard } from "@/components/travel/DestinationCard";
+import { Globe } from "@/components/travel/Globe";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
 import { Input } from "@/components/ui/Input";
-import { MapPin, Calendar, ArrowRight, Sparkles, Plane, Hotel, Coins, Search, ChevronRight } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Plan trips visually",
@@ -210,7 +208,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {DEMO_DESTINATIONS.map((dest, index) => (
+            {DEMO_DESTINATIONS.map((dest, _index) => (
               <DestinationCard
                 key={dest.city}
                 {...dest}

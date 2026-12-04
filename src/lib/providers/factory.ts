@@ -1,14 +1,13 @@
-import { FlightProvider } from "@/lib/domain/flight";
-import { StayProvider } from "@/lib/domain/stay";
-import { CurrencyProvider } from "@/lib/domain/currency";
-import { ResearchProvider } from "@/lib/domain/research";
-import { GeocodeProvider } from "@/lib/domain/geocode";
-
-import { demoFlightProvider } from "@/lib/demo/flights";
-import { demoStayProvider } from "@/lib/demo/stays";
 import { getCurrencyProvider as getDemoCurrencyProvider } from "@/lib/demo/currency";
-import { getResearchProvider as getDemoResearchProvider } from "@/lib/demo/research";
+import { demoFlightProvider } from "@/lib/demo/flights";
 import { getGeocodeProvider as getDemoGeocodeProvider } from "@/lib/demo/geocode";
+import { getResearchProvider as getDemoResearchProvider } from "@/lib/demo/research";
+import { demoStayProvider } from "@/lib/demo/stays";
+import type { CurrencyProvider } from "@/lib/domain/currency";
+import type { FlightProvider } from "@/lib/domain/flight";
+import type { GeocodeProvider } from "@/lib/domain/geocode";
+import type { ResearchProvider } from "@/lib/domain/research";
+import type { StayProvider } from "@/lib/domain/stay";
 
 let flightProviderInstance: FlightProvider | null = null;
 let stayProviderInstance: StayProvider | null = null;

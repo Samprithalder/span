@@ -1,4 +1,4 @@
-import { GeocodeSearchResult, GeocodeSearchParams, GeocodeResult, GeocodeProvider } from "@/lib/domain/geocode";
+import type { GeocodeProvider, GeocodeResult, GeocodeSearchParams, GeocodeSearchResult } from "@/lib/domain/geocode";
 
 const DEMO_LOCATIONS: GeocodeResult[] = [
   {
@@ -300,7 +300,7 @@ export const demoGeocodeProvider: GeocodeProvider = {
 
     // Filter by types
     if (params.types?.length) {
-      results = results.filter((r) => params.types!.includes(r.type));
+      results = results.filter((r) => params.types?.includes(r.type));
     }
 
     // Sort by relevance
@@ -308,10 +308,11 @@ export const demoGeocodeProvider: GeocodeProvider = {
 
     // Apply bias if provided (boost nearby)
     if (params.bias) {
+      const { lat, lng } = params.bias;
       results = results.map((r) => {
         const dist = Math.sqrt(
-          Math.pow(r.coordinates.lat - params.bias!.lat, 2) +
-          Math.pow(r.coordinates.lng - params.bias!.lng, 2)
+          (r.coordinates.lat - lat) ** 2 +
+          (r.coordinates.lng - lng) ** 2
         );
         return { ...r, relevance: r.relevance + Math.max(0, 5 - dist * 10) };
       });
@@ -337,8 +338,8 @@ export const demoGeocodeProvider: GeocodeProvider = {
 
     for (const loc of DEMO_LOCATIONS) {
       const dist = Math.sqrt(
-        Math.pow(loc.coordinates.lat - lat, 2) +
-        Math.pow(loc.coordinates.lng - lng, 2)
+        (loc.coordinates.lat - lat) ** 2 +
+        (loc.coordinates.lng - lng) ** 2
       );
       if (dist < minDist) {
         minDist = dist;

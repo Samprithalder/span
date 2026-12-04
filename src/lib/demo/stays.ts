@@ -1,4 +1,4 @@
-import { StaySearchResult, StaySearchParams, StayProperty, StayRoom } from "@/lib/domain/stay";
+import type { StayProperty, StayRoom, StaySearchParams, StaySearchResult } from "@/lib/domain/stay";
 
 const PROPERTY_IMAGES = [
   "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80",
@@ -154,10 +154,10 @@ export const demoStayProvider = {
       filtered = filtered.filter((p) => p.rooms.some((r) => r.pricePerNight.amount <= params.maxPrice!));
     }
     if (params.propertyTypes?.length) {
-      filtered = filtered.filter((p) => params.propertyTypes!.includes(p.type));
+      filtered = filtered.filter((p) => params.propertyTypes?.includes(p.type));
     }
     if (params.amenities?.length) {
-      filtered = filtered.filter((p) => params.amenities!.every((a) => p.amenities.includes(a)));
+      filtered = filtered.filter((p) => params.amenities?.every((a) => p.amenities.includes(a)));
     }
     if (params.minRating) {
       filtered = filtered.filter((p) => (p.rating || 0) >= params.minRating!);
@@ -178,7 +178,7 @@ export const demoStayProvider = {
     };
   },
 
-  async getById(id: string): Promise<StayProperty | null> {
+  async getById(_id: string): Promise<StayProperty | null> {
     return null;
   },
 };

@@ -1,12 +1,11 @@
+import { Building2, Camera, Coffee, Globe, Loader2, MapPin, Mountain, Music, TreePine, Utensils, Waves, X } from "lucide-react";
 import { DestinationCard } from "@/components/travel/DestinationCard";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
-import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
 import { Separator } from "@/components/ui/Separator";
-import { MapPin, Filter, X, Loader2, Globe, Sun, Cloud, Snowflake, Mountain, TreePine, Waves, Building2, Utensils, Camera, Music, Coffee } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 const REGIONS = [
   { value: "", label: "All Regions" },
