@@ -8,8 +8,8 @@ import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
 import { Separator } from "@/components/ui/Separator";
-import { getCurrencyProvider } from "@/lib/demo/currency";
 import { type CurrencyConvertResult, type CurrencyHistoryPoint, MAJOR_CURRENCIES, type MajorCurrencyCode } from "@/lib/domain/currency";
+import { getCurrencyProvider } from "@/lib/providers/factory";
 import { cn, formatCurrency, formatRelativeTime } from "@/lib/utils";
 
 export function CurrencyConverter() {
@@ -53,19 +53,6 @@ export function CurrencyConverter() {
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Conversion failed");
-      // Fallback to demo
-      try {
-        const { demoCurrencyProvider } = await import("@/lib/demo/currency");
-        const conversion = await demoCurrencyProvider.convert({
-          from: fromCurrency,
-          to: toCurrency,
-          amount: numAmount,
-        });
-        setResult(conversion);
-        setError("Using demo rates (live provider unavailable)");
-      } catch {
-        setError("Conversion completely failed");
-      }
     } finally {
       setLoading(false);
     }
@@ -77,14 +64,7 @@ export function CurrencyConverter() {
       const hist = await provider.getHistory({ from: fromCurrency, to: toCurrency, days: 30 });
       setHistory(hist.points);
     } catch {
-      // Fallback to demo
-      try {
-        const { demoCurrencyProvider } = await import("@/lib/demo/currency");
-        const hist = await demoCurrencyProvider.getHistory({ from: fromCurrency, to: toCurrency, days: 30 });
-        setHistory(hist.points);
-      } catch {
-        setHistory([]);
-      }
+      setHistory([]);
     } finally {
       setHistoryLoading(false);
     }
@@ -243,6 +223,9 @@ export function CurrencyConverter() {
                 {result.isDemo && (
                   <Badge variant="demo" size="sm">Demo rate</Badge>
                 )}
+                {(result as any).isStale && (
+                  <Badge variant="warning" size="sm">Stale rate</Badge>
+                )}
               </div>
               <div className="flex items-center gap-2 text-text-muted">
                 <span>Updated {isClient ? formatRelativeTime(result.timestamp) : "..."}</span>
@@ -260,7 +243,12 @@ export function CurrencyConverter() {
         {/* History Chart */}
         {history.length > 0 && (
           <div className="mt-6 pt-6 border-t border-border">
-            <h3 className="font-medium text-text mb-3">30-Day History</h3>
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="font-medium text-text">30-Day History</h3>
+              {(result as any)?.isStale && (
+                <Badge variant="warning" size="sm">Stale data</Badge>
+              )}
+            </div>
             <div className="h-32 relative" role="img" aria-label={`Exchange rate chart for ${fromCurrency} to ${toCurrency} over 30 days`}>
               {historyLoading ? (
                 <div className="flex items-center justify-center h-full">

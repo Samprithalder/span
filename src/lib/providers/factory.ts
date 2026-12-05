@@ -8,6 +8,7 @@ import type { FlightProvider } from "@/lib/domain/flight";
 import type { GeocodeProvider } from "@/lib/domain/geocode";
 import type { ResearchProvider } from "@/lib/domain/research";
 import type { StayProvider } from "@/lib/domain/stay";
+import { frankfurterProvider } from "@/lib/providers/frankfurter";
 
 let flightProviderInstance: FlightProvider | null = null;
 let stayProviderInstance: StayProvider | null = null;
@@ -59,7 +60,14 @@ export function getStayProvider(): StayProvider {
 
 export function getCurrencyProvider(): CurrencyProvider {
   if (!currencyProviderInstance) {
-    currencyProviderInstance = getDemoCurrencyProvider();
+    const provider = getEnv("CURRENCY_PROVIDER", "demo");
+    switch (provider) {
+      case "frankfurter":
+        currencyProviderInstance = frankfurterProvider;
+        break;
+      default:
+        currencyProviderInstance = getDemoCurrencyProvider();
+    }
   }
   return currencyProviderInstance;
 }

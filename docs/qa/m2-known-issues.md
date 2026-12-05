@@ -41,7 +41,13 @@ These exist in the original M1 codebase and are not introduced by M2:
 **Status**: Implemented with Zod validation, duplicate detection, partial failure handling, client-side UI banner
 **Status**: ✅ **DONE** — M2.3
 
-### 5. No Real Provider Integrations
+### 5. Currency Provider Integration ✅ **IMPLEMENTED**
+**Issue**: Currency search still used demo fixtures
+**Files**: `src/lib/providers/frankfurter.ts`, `src/lib/providers/factory.ts`, `src/components/travel/CurrencyConverter.tsx`
+**Status**: Implemented Frankfurter.dev (ECB rates) with caching, retry logic, stale-while-revalidate, demo fallback
+**Status**: ✅ **DONE** — M2.4
+
+### 6. No Other Real Provider Integrations (Flight/Stay/Research)
 **Issue**: Flight/stay/research search still uses demo fixtures
 **Workaround**: Set provider env vars to enable real APIs when available
 **Priority**: Low — M2 scope is persistence, not providers

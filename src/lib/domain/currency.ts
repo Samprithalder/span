@@ -8,6 +8,7 @@ export const CurrencyRateSchema = z.object({
   timestamp: z.string(), // ISO datetime
   provider: z.enum(["demo", "frankfurter", "exchangerate"]),
   isDemo: z.boolean(),
+  isStale: z.boolean().optional(),
 });
 
 export const CurrencyConvertParamsSchema = z.object({
@@ -25,6 +26,7 @@ export const CurrencyConvertResultSchema = z.object({
   timestamp: z.string(),
   provider: z.enum(["demo", "frankfurter", "exchangerate"]),
   isDemo: z.boolean(),
+  isStale: z.boolean().optional(),
 });
 
 export const CurrencyHistoryParamsSchema = z.object({
@@ -43,6 +45,7 @@ export const CurrencyHistoryResultSchema = z.object({
   to: z.string().length(3),
   points: z.array(CurrencyHistoryPointSchema),
   provider: z.enum(["demo", "frankfurter", "exchangerate"]),
+  isStale: z.boolean().optional(),
 });
 
 export type CurrencyRate = z.infer<typeof CurrencyRateSchema>;
