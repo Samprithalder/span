@@ -51,7 +51,7 @@ Open [http://localhost:3000](http://localhost:3000) — the app runs in **demo m
 
 | Feature | Demo Mode | Production |
 |---------|-----------|------------|
-| Flights | 12 deterministic offers | Duffel / Amadeus |
+| Flights | 12 deterministic offers | **Duffel** / Amadeus |
 | Stays | 10 properties with rooms | Booking.com / Expedia |
 | Currency | Fixed rates + Frankfurter.dev (ECB) | Frankfurter.dev + caching |
 | Research | Curated content per destination | SerpApi / Crawlbase |
@@ -128,7 +128,9 @@ span/
 | M2.1: Database Schema & Auth | ✅ Complete | 11 tables, Clerk auth, Drizzle ORM |
 | M2.2: Trip CRUD & API | ✅ Complete | Full trip/item CRUD, authZ |
 | **M2.3: Collaboration & Sharing** | ✅ **Complete** | Webhooks, share tokens, collaborators, migration |
-| M2.4: Provider Integrations | 📋 Planned | Real Duffel, Booking.com, SerpApi |
+| **M2.4: Currency Provider** | ✅ **Complete** | Frankfurter.dev (ECB rates), caching, stale fallback |
+| **M2.5: Flight Provider** | ✅ **Complete** | Duffel API (airline data), caching, retry logic, demo fallback |
+| M2.6: Provider Integrations | 📋 Planned | Real Booking.com, SerpApi, Amadeus |
 
 ### Quality Gates (M2.3)
 
@@ -217,6 +219,24 @@ CURRENCY_PROVIDER=frankfurter
 FLIGHT_PROVIDER=duffel
 DUFFEL_API_TOKEN=your_token
 ```
+
+**Features**:
+- 300+ airlines, global coverage
+- Rich offer data (baggage, cabin, deep links, conditions)
+- Real-time offer expiration tracking (`expires_at`)
+- Stale-while-revalidate caching (6h fresh, 24h stale)
+- Automatic demo fallback when provider unavailable
+- Retry logic for transient failures (timeout, 5xx, 429)
+
+**Configuration**:
+```bash
+# Optional cache/timeout config
+FLIGHT_SEARCH_TIMEOUT_MS=45000        # 45s total timeout
+FLIGHT_MAX_RETRIES=2                  # Max retry attempts
+FLIGHT_CACHE_TTL_MS=0                 # No caching of offers (0 = disabled)
+```
+
+**Attribution**: "Flights provided by Duffel" (displayed in UI)
 
 ### Stays (Booking.com Affiliate)
 

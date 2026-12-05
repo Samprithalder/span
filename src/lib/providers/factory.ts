@@ -9,6 +9,7 @@ import type { GeocodeProvider } from "@/lib/domain/geocode";
 import type { ResearchProvider } from "@/lib/domain/research";
 import type { StayProvider } from "@/lib/domain/stay";
 import { frankfurterProvider } from "@/lib/providers/frankfurter";
+import { duffelFlightProvider } from "@/lib/providers/duffel";
 
 let flightProviderInstance: FlightProvider | null = null;
 let stayProviderInstance: StayProvider | null = null;
@@ -25,8 +26,7 @@ export function getFlightProvider(): FlightProvider {
     const provider = getEnv("FLIGHT_PROVIDER", "demo");
     switch (provider) {
       case "duffel":
-        // TODO: Implement Duffel provider
-        flightProviderInstance = demoFlightProvider;
+        flightProviderInstance = duffelFlightProvider;
         break;
       case "amadeus":
         // TODO: Implement Amadeus provider

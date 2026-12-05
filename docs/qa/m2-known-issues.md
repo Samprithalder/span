@@ -47,10 +47,13 @@ These exist in the original M1 codebase and are not introduced by M2:
 **Status**: Implemented Frankfurter.dev (ECB rates) with caching, retry logic, stale-while-revalidate, demo fallback
 **Status**: ✅ **DONE** — M2.4
 
-### 6. No Other Real Provider Integrations (Flight/Stay/Research)
-**Issue**: Flight/stay/research search still uses demo fixtures
-**Workaround**: Set provider env vars to enable real APIs when available
-**Priority**: Low — M2 scope is persistence, not providers
+### 6. Flight Provider Integration ✅ **IMPLEMENTED**
+**Issue**: Flight search still used demo fixtures
+**Files**: `src/lib/providers/duffel.ts`, `src/lib/providers/factory.ts`, `src/components/travel/FlightCard.tsx`, `src/app/search/flights/page.tsx`
+**Status**: Implemented Duffel API (airline data) with caching, retry logic, stale-while-revalidate, demo fallback
+**Status**: ✅ **DONE** — M2.5
+
+### 7. No Other Real Provider Integrations (Stay/Research)
 
 ### 6. Duplicate Prevention Edge Cases
 **API**: `POST /api/trips/[id]/saved-items`
@@ -151,5 +154,6 @@ Never exposed to client; only used in server actions and API routes
 | M1→M2 migration | ✅ **Done** | M2.3 | — |
 | Real-time collab | Open | M2.4 | — |
 | E2E auth tests | Open | M2.3 | — |
+| Flight provider (Duffel) | ✅ **Done** | M2.5 | — |
 | Clerk redirect URLs | Config | Deploy | DevOps |
 | Neon region | Config | Deploy | DevOps |
