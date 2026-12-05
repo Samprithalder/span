@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark, Clock, Loader2, MapPin } from "lucide-react";
+import { Bookmark, Clock, Image as ImageIcon, Loader2, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -41,6 +41,7 @@ export function DestinationCard({
   saved = false,
 }: DestinationCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
   const [saveLoading, setSaveLoading] = useState(false);
 
   const handleSave = (e: React.MouseEvent) => {
@@ -57,21 +58,28 @@ export function DestinationCard({
     <Card variant="interactive" className="group overflow-hidden h-full flex flex-col">
       {/* Image */}
       <div className="relative aspect-[4/5] overflow-hidden">
-        {!imageLoaded && (
+        {!imageLoaded && !imageError && (
           <div className="absolute inset-0 skeleton" aria-hidden="true" />
         )}
-        <Image
-          src={image}
-          alt={`${city}, ${country}`}
-          fill
-          className={cn(
-            "object-cover transition-all duration-slow ease-out",
-            "group-hover:scale-105",
-            imageLoaded ? "opacity-100" : "opacity-0"
-          )}
-          onLoad={() => setImageLoaded(true)}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        />
+        {imageError ? (
+          <div className="absolute inset-0 flex items-center justify-center bg-surface-elevated">
+            <ImageIcon className="h-12 w-12 text-text-muted" aria-hidden="true" />
+          </div>
+        ) : (
+          <Image
+            src={image}
+            alt={`${city}, ${country}`}
+            fill
+            className={cn(
+              "object-cover transition-all duration-slow ease-out",
+              "group-hover:scale-105",
+              imageLoaded ? "opacity-100" : "opacity-0"
+            )}
+            onLoad={() => setImageLoaded(true)}
+            onError={() => setImageError(true)}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          />
+        )}
         {/* Gradient overlay */}
         <div
           className="absolute inset-0 bg-gradient-to-t from-base/80 via-base/20 to-transparent"

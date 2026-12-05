@@ -22,8 +22,8 @@ export function TripClient({ tripId }: TripClientProps) {
 
     const loadTrip = async () => {
       try {
-        // Demo trips load from localStorage
-        if (tripId.startsWith("demo-")) {
+        // Demo trips load from localStorage (both demo- and trip- prefixes)
+        if (tripId.startsWith("demo-") || tripId.startsWith("trip-")) {
           const trips = JSON.parse(localStorage.getItem("span-trips") || "[]");
           const trip = trips.find((t: any) => t.id === tripId);
           if (mounted) {

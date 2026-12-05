@@ -1,7 +1,7 @@
 "use client";
 
 import { Building2, Calendar, Filter, Home, Hotel, Loader2, Mountain, Sparkles, Waves, X } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { StayCard } from "@/components/travel/StayCard";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -121,6 +121,20 @@ export default function StaySearchPage() {
     }
   }, [params, provider]);
 
+  // Auto-search on mount (runs only on client)
+  useEffect(() => {
+    if (!results && !loading) {
+      search();
+    }
+  }, []);
+
+  // Compute nights using useMemo to avoid hydration mismatch
+  const nights = useMemo(() => {
+    const checkIn = new Date(params.checkIn);
+    const checkOut = new Date(params.checkOut);
+    return Math.ceil((checkOut.getTime() - checkIn.getTime()) / 86400000);
+  }, [params.checkIn, params.checkOut]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     search();
@@ -144,15 +158,6 @@ export default function StaySearchPage() {
       return next;
     });
   };
-
-  const nights = Math.ceil(
-    (new Date(params.checkOut).getTime() - new Date(params.checkIn).getTime()) / 86400000
-  );
-
-  // Auto-search on mount
-  if (typeof window !== "undefined" && !results && !loading) {
-    search();
-  }
 
   return (
     <div className="min-h-screen bg-base">

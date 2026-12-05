@@ -1,7 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { getDb, schema } from "@/lib/db/client";
 import { tripCollaborators, trips } from "@/lib/db/schema";
-import { currentUser, auth, clerkClient } from "./clerk-shim";
+import { auth, clerkClient, currentUser } from "./clerk-shim";
 
 export interface User {
   id: string;

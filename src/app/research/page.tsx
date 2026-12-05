@@ -6,8 +6,8 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
-import { getResearchProvider } from "@/lib/demo/research";
 import { RESEARCH_TYPE_LABELS, type ResearchResult, type ResearchSearchParams } from "@/lib/domain/research";
+import { getResearchProvider } from "@/lib/providers/factory";
 import { cn, formatRelativeTime } from "@/lib/utils";
 
 const RESEARCH_TYPES = [
@@ -360,6 +360,7 @@ function ResearchResultCard({
   onToggleExpand: () => void;
   expanded: boolean;
 }) {
+  const [imageError, setImageError] = useState(false);
   const TYPE_COLORS: Record<ResearchResult["type"], string> = {
     article: "bg-blue-500/20 text-blue-400 border-blue-500/30",
     guide: "bg-green-500/20 text-green-400 border-green-500/30",
@@ -456,13 +457,14 @@ function ResearchResultCard({
                     <ExternalLink className="h-3.5 w-3.5" />
                     Open source
                   </a>
-                  {result.imageUrl && (
+                  {result.imageUrl && !imageError && (
                     <div className="ml-auto">
                       <img
                         src={result.imageUrl}
                         alt=""
                         className="w-24 h-16 object-cover rounded-lg"
                         loading="lazy"
+                        onError={() => setImageError(true)}
                       />
                     </div>
                   )}

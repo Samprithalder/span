@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRightLeft, Calendar, Filter, Loader2, Plane, X } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { FlightCard } from "@/components/travel/FlightCard";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -67,6 +67,13 @@ export default function FlightSearchPage() {
     }
   }, [params, provider]);
 
+  // Auto-search on mount (runs only on client)
+  useEffect(() => {
+    if (!results && !loading) {
+      search();
+    }
+  }, []);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     search();
@@ -93,11 +100,6 @@ export default function FlightSearchPage() {
       return next;
     });
   };
-
-  // Auto-search on mount
-  if (typeof window !== "undefined" && !results && !loading) {
-    search();
-  }
 
   return (
     <div className="min-h-screen bg-base">
