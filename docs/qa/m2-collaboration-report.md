@@ -62,10 +62,11 @@ Successfully implemented M2.3 collaboration features for the Span trip planning 
 | Check | Status |
 |-------|--------|
 | `pnpm typecheck` | ✅ Pass |
-| `pnpm test` (21 tests) | ✅ Pass |
-| `pnpm build` | ✅ 18 routes |
-| `pnpm lint:check` | ✅ New files clean (pre-existing only) |
+| `pnpm test` (101 tests) | ✅ Pass |
+| `pnpm build` | ✅ 20 routes |
+| `pnpm lint:check` | ⚠️ Pre-existing only (unrelated to M2.3) |
 | `pnpm format:check` | ✅ Pass |
+| `pnpm exec playwright test` (11 tests) | ✅ Pass (chromium) |
 
 ---
 

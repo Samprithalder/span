@@ -83,13 +83,14 @@ These exist in the original M1 codebase and are not introduced by M2:
 
 ## Testing Gaps
 
-### 1. E2E Tests for Authenticated Flows
-**Missing**: Playwright tests for:
-- Clerk sign-in/sign-up flow
-- Trip creation with authenticated user
-- Trip ownership enforcement
-- Collaborator permissions
-- Share token access
+### 1. E2E Tests for Authenticated Flows ✅ **PARTIALLY ADDRESSED**
+**Status**: 11 E2E smoke tests passing (chromium)
+**Covered**: Home page, navigation, flight/stay/currency/research pages, trip creation wizard, trip detail page, accessibility
+**Still Missing**: 
+- Clerk sign-in/sign-up flow (demo mode bypasses)
+- Authenticated trip ownership enforcement
+- Collaborator permission flows
+- Share token access via public URL
 
 ### 2. Database Failure Handling
 **Missing**: Tests for:

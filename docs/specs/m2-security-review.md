@@ -466,6 +466,15 @@ CREATE INDEX trips_user_id_idx ON trips(user_id);
 | 10 | Webhook secret rotation test | Medium | Low |
 | 11 | Real signed webhook test | Critical | High |
 
+### Test Coverage (M2.3 Stabilization)
+
+| Test Suite | Tests | Status |
+|------------|-------|--------|
+| Unit (Vitest) | 101 | ✅ Pass |
+| E2E (Playwright, Chromium) | 11 | ✅ Pass |
+| TypeScript Typecheck | — | ✅ Pass |
+| Production Build | — | ✅ Pass |
+
 ### Compliance Notes
 
 - **GDPR**: User deletion → soft delete + 90-day retention ✅

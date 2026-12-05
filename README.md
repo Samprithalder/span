@@ -16,10 +16,10 @@ A calm, cinematic travel planning application built with Next.js 15, React Three
 - **Currency Converter** — 20+ currencies, real-time rates (ECB), 30-day history, recent conversions
 - **Destination Research** — Search guides, articles, videos; save to trip with source context
 - **Trip Timeline** — Day-by-day visual timeline with transport, stays, activities, and research
-- **Trip Persistence** — Authenticated trip storage with Neon Postgres, Clerk auth, role-based access
-- **Trip Sharing** — Secure read-only share links with expiry and revocation
-- **Collaboration** — Invite editors/viewers, role-based access control, invitation flow
-- **LocalStorage Migration** — Import M1 demo trips to authenticated account
+- **Trip Persistence (M2)** — Authenticated trip storage with Neon Postgres, Clerk auth, role-based access
+- **Trip Sharing (M2)** — Secure read-only share links with expiry and revocation
+- **Collaboration (M2)** — Invite editors/viewers, role-based access control, invitation flow
+- **LocalStorage Migration (M2)** — Import M1 demo trips to authenticated account
 - **Provider-Agnostic** — Demo fixtures work offline; real providers behind environment flags
 
 ---
@@ -117,6 +117,28 @@ span/
 ├── playwright.config.ts        # Playwright configuration
 └── pnpm-workspace.yaml         # pnpm config
 ```
+
+---
+
+## M2 Status (Persistence Layer)
+
+| Milestone | Status | Description |
+|-----------|--------|-------------|
+| M1: Core UI & Demo Fixtures | ✅ Complete | 15 routes, cinematic UI, demo data |
+| M2.1: Database Schema & Auth | ✅ Complete | 11 tables, Clerk auth, Drizzle ORM |
+| M2.2: Trip CRUD & API | ✅ Complete | Full trip/item CRUD, authZ |
+| **M2.3: Collaboration & Sharing** | ✅ **Complete** | Webhooks, share tokens, collaborators, migration |
+| M2.4: Provider Integrations | 📋 Planned | Real Duffel, Booking.com, SerpApi |
+
+### Quality Gates (M2.3)
+
+| Check | Status |
+|-------|--------|
+| TypeScript typecheck | ✅ Pass |
+| Unit tests (Vitest) | ✅ 101 tests pass |
+| E2E tests (Playwright) | ✅ 11 smoke tests pass |
+| Production build | ✅ 20 routes |
+| Lint | ⚠️ Pre-existing only |
 
 ---
 
