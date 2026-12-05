@@ -8,8 +8,9 @@ import type { FlightProvider } from "@/lib/domain/flight";
 import type { GeocodeProvider } from "@/lib/domain/geocode";
 import type { ResearchProvider } from "@/lib/domain/research";
 import type { StayProvider } from "@/lib/domain/stay";
-import { frankfurterProvider } from "@/lib/providers/frankfurter";
+import { amadeusStayProvider } from "@/lib/providers/amadeus";
 import { duffelFlightProvider } from "@/lib/providers/duffel";
+import { frankfurterProvider } from "@/lib/providers/frankfurter";
 
 let flightProviderInstance: FlightProvider | null = null;
 let stayProviderInstance: StayProvider | null = null;
@@ -43,6 +44,9 @@ export function getStayProvider(): StayProvider {
   if (!stayProviderInstance) {
     const provider = getEnv("STAY_PROVIDER", "demo");
     switch (provider) {
+      case "amadeus":
+        stayProviderInstance = amadeusStayProvider;
+        break;
       case "booking":
         // TODO: Implement Booking.com provider
         stayProviderInstance = demoStayProvider;

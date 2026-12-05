@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { FlightProvider, FlightSearchParams, FlightSearchResult, FlightOffer, FlightSegment } from "@/lib/domain/flight";
+import type { FlightOffer, FlightProvider, FlightSearchParams, FlightSearchResult, FlightSegment } from "@/lib/domain/flight";
 
 // ============================================================================
 // Duffel API Response Schemas (Zod validation)
@@ -491,8 +491,20 @@ export const duffelFlightProvider: FlightProvider = {
         }
       }
 
-      // Map offers to domain model
-      const mappedOffers = offers.map(mapOffer);
+      // Map offers to domain model with validation
+      const mappedOffers: FlightOffer[] = [];
+      for (const offer of offers) {
+        try {
+          const parsed = DuffelOfferSchema.safeParse(offer);
+          if (parsed.success) {
+            mappedOffers.push(mapOffer(parsed.data));
+          } else {
+            console.warn("Skipping invalid offer:", parsed.error);
+          }
+        } catch (e) {
+          console.warn("Error mapping offer:", e);
+        }
+      }
 
       // Sort by price
       mappedOffers.sort((a, b) => a.price.amount - b.price.amount);
@@ -542,5 +554,4 @@ export const duffelFlightProvider: FlightProvider = {
 };
 
 // Export for testing
-export { mapOffer, mapSegment, mapBaggage, mapCabinClass, parseDuration };
-export { DuffelOfferSchema, DuffelOffersResponseSchema, DuffelOfferRequestResponseSchema };
+export { DuffelOfferRequestResponseSchema, DuffelOfferSchema, DuffelOffersResponseSchema, mapBaggage, mapCabinClass, mapOffer, mapSegment, parseDuration };

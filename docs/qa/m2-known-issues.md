@@ -50,12 +50,19 @@ These exist in the original M1 codebase and are not introduced by M2:
 ### 6. Flight Provider Integration ✅ **IMPLEMENTED**
 **Issue**: Flight search still used demo fixtures
 **Files**: `src/lib/providers/duffel.ts`, `src/lib/providers/factory.ts`, `src/components/travel/FlightCard.tsx`, `src/app/search/flights/page.tsx`
-**Status**: Implemented Duffel API (airline data) with caching, retry logic, stale-while-revalidate, demo fallback
+**Status**: Implemented Duffel API (airline data) with retry logic, demo fallback, no offer caching (offers expire 24-48h)
 **Status**: ✅ **DONE** — M2.5
 
-### 7. No Other Real Provider Integrations (Stay/Research)
+### 7. Hotel Provider Integration ✅ **IMPLEMENTED (Adapter Ready)**
+**Issue**: Stay search still used demo fixtures
+**Files**: `src/lib/providers/amadeus.ts`, `src/lib/providers/factory.ts`, `src/components/travel/StayCard.tsx`, `src/app/search/stays/page.tsx`
+**Status**: Implemented Amadeus API (hotel data) with OAuth 2.0 token management, retry logic, no availability caching (prices change rapidly), demo fallback
+**Status**: ✅ **DONE (Adapter Ready)** — M2.6
+**Note**: Adapter implemented with mocked tests passing; **not live-verified** with real Amadeus credentials. Production use requires valid Amadeus Self-Service credentials from https://developers.amadeus.com/self-service
 
-### 6. Duplicate Prevention Edge Cases
+### 8. No Other Real Provider Integrations (Research)
+
+### 7. Duplicate Prevention Edge Cases
 **API**: `POST /api/trips/[id]/saved-items`
 **Issue**: Flight duplicate check uses `reference` field; some providers may not have it
 **Workaround**: Falls back to allowing duplicates if reference missing
@@ -155,5 +162,6 @@ Never exposed to client; only used in server actions and API routes
 | Real-time collab | Open | M2.4 | — |
 | E2E auth tests | Open | M2.3 | — |
 | Flight provider (Duffel) | ✅ **Done** | M2.5 | — |
+| Hotel provider (Amadeus) | ✅ **Done (Adapter Ready)** | M2.6 | — |
 | Clerk redirect URLs | Config | Deploy | DevOps |
 | Neon region | Config | Deploy | DevOps |

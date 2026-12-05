@@ -44,7 +44,7 @@ export const StayPropertySchema = z.object({
   policies: z.array(z.string()).optional(),
   deepLink: z.string().url(),
   freshness: z.string(), // ISO datetime
-  source: z.enum(["demo", "booking", "expedia"]),
+  source: z.enum(["demo", "amadeus", "booking", "expedia"]),
   isDemo: z.boolean(),
 });
 

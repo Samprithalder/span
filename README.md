@@ -130,7 +130,8 @@ span/
 | **M2.3: Collaboration & Sharing** | ✅ **Complete** | Webhooks, share tokens, collaborators, migration |
 | **M2.4: Currency Provider** | ✅ **Complete** | Frankfurter.dev (ECB rates), caching, stale fallback |
 | **M2.5: Flight Provider** | ✅ **Complete** | Duffel API (airline data), caching, retry logic, demo fallback |
-| M2.6: Provider Integrations | 📋 Planned | Real Booking.com, SerpApi, Amadeus |
+| **M2.6: Hotel Provider** | ✅ **Complete** | Amadeus API (hotel data), OAuth 2.0, retry logic, demo fallback |
+| M2.7: Research Provider | 📋 Planned | SerpApi, web search integration |
 
 ### Quality Gates (M2.3)
 
@@ -224,7 +225,7 @@ DUFFEL_API_TOKEN=your_token
 - 300+ airlines, global coverage
 - Rich offer data (baggage, cabin, deep links, conditions)
 - Real-time offer expiration tracking (`expires_at`)
-- Stale-while-revalidate caching (6h fresh, 24h stale)
+- No caching of offers — always fresh search (offers expire 24-48h)
 - Automatic demo fallback when provider unavailable
 - Retry logic for transient failures (timeout, 5xx, 429)
 
@@ -238,16 +239,36 @@ FLIGHT_CACHE_TTL_MS=0                 # No caching of offers (0 = disabled)
 
 **Attribution**: "Flights provided by Duffel" (displayed in UI)
 
-### Stays (Booking.com Affiliate)
+### Stays (Amadeus)
 
-1. Join [Booking.com Affiliate Program](https://affiliate.booking.com)
-2. Get affiliate ID and API access
+1. Apply at [developers.amadeus.com](https://developers.amadeus.com) for sandbox access
+2. Get Client ID and Client Secret
 3. Set env vars:
 ```bash
-STAY_PROVIDER=booking
-BOOKING_AFFILIATE_ID=your_id
-BOOKING_API_KEY=your_key
+STAY_PROVIDER=amadeus
+AMADEUS_CLIENT_ID=your_client_id
+AMADEUS_CLIENT_SECRET=your_client_secret
 ```
+
+**Features**:
+- 180,000+ hotels globally
+- Rich property data (rooms, rates, amenities, images, policies)
+- Room-level pricing with taxes/fees breakdown
+- Cancellation policies per rate
+- Automatic demo fallback when provider unavailable
+- Retry logic for transient failures (timeout, 5xx, 429)
+
+**Configuration**:
+```bash
+# Optional cache/timeout config
+STAY_SEARCH_TIMEOUT_MS=30000        # 30s total timeout
+STAY_MAX_RETRIES=2                  # Max retry attempts
+STAY_CACHE_TTL_MS=0                 # No caching of availability (0 = disabled)
+```
+
+**Attribution**: "Hotel data via Amadeus" (displayed in UI)
+
+### Stays (Booking.com Affiliate) — Alternative
 
 ### Web Research (SerpApi)
 

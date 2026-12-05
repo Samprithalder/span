@@ -2,7 +2,7 @@
 
 ## Summary
 
-Successfully integrated **Duffel API** as the real flight search provider behind the existing provider abstraction. The implementation includes server-side caching, retry logic, stale-while-revalidate fallback, and graceful demo fallback.
+Successfully integrated **Duffel API** as the real flight search provider behind the existing provider abstraction. The implementation includes retry logic, graceful demo fallback, and explicit offer expiration handling. **No caching of flight offers** — they expire quickly (24-48h) and pricing changes frequently.
 
 ---
 
@@ -14,14 +14,10 @@ Successfully integrated **Duffel API** as the real flight search provider behind
 |---------|--------|-------------|
 | **Provider Adapter** | ✅ | `src/lib/providers/duffel.ts` with full FlightProvider interface |
 | **Factory Integration** | ✅ | Updated `src/lib/providers/factory.ts` to select provider via `FLIGHT_PROVIDER` env |
-| **Server-Side Caching** | ✅ | In-memory cache with 6h TTL, 24h stale-while-revalidate |
 | **Retry Logic** | ✅ | Exponential backoff for timeout/5xx/429 (2 retries) |
-| **Stale Fallback** | ✅ | Returns stale cache on provider failure, background refresh |
 | **Demo Fallback** | ✅ | Automatic fallback when provider unavailable |
-| **Stale Indicators** | ✅ | UI badges for Live/Demo/Stale |
-| **Inverse Rates** | ✅ | Auto-calculated 1/rate for display |
-| **Unsupported Currency Handling** | ✅ | Graceful fallback to demo for unsupported pairs |
-| **Cache Utilities** | ✅ | For testing/admin |
+| **Offer Expiration** | ✅ | Explicit `expires_at` from Duffel; expired offers rejected |
+| **Live/Demo Indicators** | ✅ | UI badges for Live/Demo in search results and FlightCard |
 
 ---
 
@@ -37,7 +33,7 @@ Successfully integrated **Duffel API** as the real flight search provider behind
 
 ---
 
-## Provider Details: Duffel (ECB)
+## Provider Details: Duffel
 
 | Aspect | Details |
 |--------|---------|
@@ -69,9 +65,7 @@ FlightProvider (interface)
     ├── demoFlightProvider (deterministic fixtures)
     └── duffelFlightProvider (real Duffel API)
             │
-            ├── In-memory cache (6h TTL, 24h stale TTL)
             ├── Retry logic (timeout/5xx/429)
-            ├── Stale-while-revalidate fallback
             └── Demo fallback on failure
 ```
 
@@ -184,10 +178,10 @@ curl -f https://span.app/search/flights
 
 | Issue | Status | Mitigation |
 |-------|--------|------------|
-| In-memory cache (not distributed) | Known | Use Vercel Runtime Cache / KV in production |
+| No caching of flight offers | By design | Offers expire 24-48h; always fresh search |
 | No rate limiting enforcement | Documented | Add `@vercel/rate-limit` middleware before production |
-| ECB rates update once daily | Expected | Stale indicator shows when >6h old |
 | No API key (free tier) | By design | Monitor for rate limits |
+| Offer expiration | Handled | Expired offers rejected; `expires_at` field used |
 
 ---
 
@@ -195,9 +189,8 @@ curl -f https://span.app/search/flights
 
 - `src/lib/providers/duffel.ts` (new) — Real provider implementation
 - `src/lib/providers/factory.ts` — Updated factory selection
-- `src/lib/domain/flight.ts` — Added `isStale` to schemas
-- `src/components/travel/CurrencyConverter.tsx` — Stale indicators, removed demo fallback
-- `src/lib/providers/factory.ts` — Updated factory selection
-- `.env.example` — Added cache config options
+- `src/app/search/flights/page.tsx` — Live/Demo badges, error handling
+- `src/components/travel/FlightCard.tsx` — Live/Demo badges in FlightCard
+- `.env.example` — Added DUFFEL_API_TOKEN
 - `docs/specs/m2-flight-provider-design.md` — Design document
 - `docs/qa/m2-flight-provider-report.md` — This report

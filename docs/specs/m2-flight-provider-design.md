@@ -129,7 +129,7 @@ Required in UI:
 
 ---
 
-## Rate Timestamp Semantics
+## Offer Timestamp Semantics
 
 | Field | Meaning |
 |-------|---------|
@@ -144,10 +144,10 @@ Required in UI:
 | Operation | TTL | Rationale |
 |-----------|-----|-----------|
 | Search results | **None** | Offers expire quickly (24-48h); always fresh search |
-| Offer by ID | 5 min | Short-lived; offer may expire |
+| Offer by ID | **None** | Offer may expire; always fresh fetch |
 | Airport/airline data | 24h | Static reference data |
 
-**No long-term caching of offers** — they expire and pricing changes.
+**No caching of offers** — they expire and pricing changes. Airport/airline reference data cached 24h.
 
 ---
 
