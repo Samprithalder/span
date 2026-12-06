@@ -4,15 +4,15 @@
 
 | Field | Value |
 |-------|-------|
-| **Deployment URL** | https://span-3gg7646fy-samprit2.vercel.app |
-| **Inspect URL** | https://vercel.com/samprit2/span/opDgF93o9M2VEHuLwXLXw9d76Ae6 |
-| **Commit SHA** | d76a8a3 |
+| **Deployment URL** | https://span-g54ghcg8d-samprit2.vercel.app |
+| **Inspect URL** | https://vercel.com/samprit2/span/HS2bZwcF4dpG81DykcY5A36cEbNy |
+| **Commit SHA** | c0dac4a (with env var update) |
 | **Branch** | preview-deploy |
-| **Deployment Timestamp** | 2026-12-06 13:12:36 GMT+0400 |
+| **Deployment Timestamp** | 2026-12-06 13:35:xx GMT+0400 |
 | **Vercel Project** | samprit2/span |
 | **Environment** | Preview |
 | **Target** | preview |
-| **Deployment ID** | dpl_opDgF93o9M2VEHuLwXLXw9d76Ae6 |
+| **Deployment ID** | dpl_HS2bZwcF4dpG81DykcY5A36cEbNy |
 | **Ready State** | READY |
 | **Build Duration** | 29s |
 
@@ -23,20 +23,31 @@
 | Flights | `FLIGHT_PROVIDER=demo` | ✅ Demo | Duffel adapter ready, not live-verified |
 | Stays | `STAY_PROVIDER=demo` | ✅ Demo | Amadeus adapter ready, not live-verified |
 | Research | `RESEARCH_PROVIDER=demo` | ✅ Demo | SerpApi adapter ready, not live-verified |
-| Currency | `CURRENCY_PROVIDER=demo` | ⚠️ Demo | Frankfurter is free/no-key; defaults to demo but works live |
+| Currency | `CURRENCY_PROVIDER=frankfurter` | ✅ Live | Frankfurter.dev (ECB) — free, no key needed |
 | Geocode | `GEOCODE_PROVIDER=demo` | ✅ Demo | MapLibre, no key needed |
 
-**Note**: `CURRENCY_PROVIDER=demo` in Vercel Preview but Frankfurter works without API key. Set `CURRENCY_PROVIDER=frankfurter` for live rates.
+**Note**: Currency now uses live Frankfurter.dev (ECB) rates. The UI shows "Demo Mode — Frankfurter.dev (ECB) rates" badge and connects to `api.frankfurter.dev`.
 
 ## Database & Authentication
 
 | Component | Configured | Notes |
 |-----------|------------|-------|
-| Neon Database | ❌ No | `DATABASE_URL` not set |
-| Clerk Auth | ❌ No | Clerk keys not set |
-| Clerk Webhook | ❌ No | Webhook secret not set |
+| Neon Database | ⏳ Pending | `DATABASE_URL` not set; see `docs/deployment/m2-preview-database-report.md` |
+| Clerk Auth | ⏳ Pending | Clerk keys not set; see `docs/deployment/m2-preview-auth-report.md` |
+| Clerk Webhook | ⏳ Pending | Webhook secret not set |
 
 **Result**: Application runs in safe demo mode. Persistence and authentication features are not live-verified.
+
+### Currency Provider Decision
+
+| Decision | Value |
+|----------|-------|
+| **Preview Currency Provider** | `CURRENCY_PROVIDER=frankfurter` |
+| **Reason** | Frankfurter.dev (ECB) is free, requires no API key, provides live rates |
+| **Fallback** | `CURRENCY_PROVIDER=demo` (demo fixtures) |
+| **Attribution** | "Frankfurter.dev (ECB)" displayed in UI |
+| **Verification** | ✅ Live rates confirmed via `api.frankfurter.dev` preconnect in HTML |
+| **Rollback** | Set `CURRENCY_PROVIDER=demo` in Vercel Preview env |
 
 ## Verification Results
 

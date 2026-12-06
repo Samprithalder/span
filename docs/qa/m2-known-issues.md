@@ -169,6 +169,9 @@ Never exposed to client; only used in server actions and API routes
 | Flight provider (Duffel) | ✅ **Done** | M2.5 | — |
 | Hotel provider (Amadeus) | ✅ **Done (Adapter Ready)** | M2.6 | — |
 | Research provider (SerpApi) | ✅ **Done (Adapter Ready)** | M2.7 | — |
-| Vercel Preview deployment | ✅ **Done** | M2.9 | https://span-3gg7646fy-samprit2.vercel.app |
+| Vercel Preview deployment | ✅ **Done** | M2.9 | https://span-g54ghcg8d-samprit2.vercel.app |
+| Currency (Frankfurter) | ✅ **Live** | M2.10 | Frankfurter.dev (ECB) — free, no key |
+| Non-production database | ⏳ Pending | M2.10 | Requires Neon credentials |
+| Clerk authentication | ⏳ Pending | M2.10 | Requires Clerk credentials |
 | Clerk redirect URLs | Config | Deploy | DevOps |
 | Neon region | Config | Deploy | DevOps |

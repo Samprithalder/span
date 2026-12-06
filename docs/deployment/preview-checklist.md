@@ -299,15 +299,15 @@ vercel inspect <deployment-url>
 | Flights | `FLIGHT_PROVIDER=demo` | ✅ Demo |
 | Stays | `STAY_PROVIDER=demo` | ✅ Demo |
 | Research | `RESEARCH_PROVIDER=demo` | ✅ Demo |
-| Currency | `CURRENCY_PROVIDER=demo` | ⚠️ Demo (Frankfurter free) |
+| Currency | `CURRENCY_PROVIDER=frankfurter` | ✅ Live (Frankfurter free) |
 | Geocode | `GEOCODE_PROVIDER=demo` | ✅ Demo |
 
 ### Database & Authentication
 | Component | Configured |
 |-----------|------------|
-| Neon Database | ❌ No |
-| Clerk Auth | ❌ No |
-| Clerk Webhook | ❌ No |
+| Neon Database | ⏳ Pending |
+| Clerk Auth | ⏳ Pending |
+| Clerk Webhook | ⏳ Pending |
 
 ### Verification Results
 | Test | Result |
