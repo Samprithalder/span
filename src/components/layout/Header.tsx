@@ -1,9 +1,10 @@
 "use client";
 
-import { Coins, Globe, Hotel, MapPin, Menu, Plane, Search, X } from "lucide-react";
+import { Coins, Globe, Hotel, MapPin, Menu, Plane, Search, User, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { SignInButton, SignUpButton, UserButton, Show } from "@clerk/nextjs";
 
 const NAV_ITEMS = [
   { href: "/explore", label: "Explore", icon: Globe },
@@ -45,6 +46,33 @@ export function Header() {
 
           {/* Actions */}
           <div className="flex items-center gap-2">
+            <Link href="/trips/new">
+              <Button size="sm" variant="primary">
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline">New Trip</span>
+              </Button>
+            </Link>
+
+            {/* Auth Controls */}
+            <div className="flex items-center gap-2">
+              <Show when="signed-out">
+                <SignInButton mode="modal">
+                  <Button variant="ghost" size="sm">
+                    Sign In
+                  </Button>
+                </SignInButton>
+                <SignUpButton mode="modal">
+                  <Button size="sm" variant="primary">
+                    <User className="h-4 w-4 mr-1" aria-hidden="true" />
+                    <span className="hidden sm:inline">Sign Up</span>
+                  </Button>
+                </SignUpButton>
+              </Show>
+              <Show when="signed-in">
+                <UserButton />
+              </Show>
+            </div>
+
             <Link href="/trips/new">
               <Button size="sm" variant="primary">
                 <MapPin className="h-4 w-4" aria-hidden="true" />

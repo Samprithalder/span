@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.describe("Span M1 Smoke Tests", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    await page.waitForLoadState("domcontentloaded");
   });
 
   test("home page loads with hero and globe", async ({ page }) => {
@@ -81,21 +81,21 @@ test.describe("Span M1 Smoke Tests", () => {
 
   test("research page works", async ({ page }) => {
     await page.goto("/research");
-    await page.waitForLoadState("networkidle");
+    await page.waitForLoadState("domcontentloaded");
 
     await expect(page.locator("h1:has-text('Destination research')")).toBeVisible();
 
     // Search using the query input
     await page.fill('input[placeholder*="coffee shops"]', "Paris");
     await page.click('button:has-text("Search")');
-    await page.waitForLoadState("networkidle");
+    await page.waitForLoadState("domcontentloaded");
 
     await expect(page.locator("text=results")).toBeVisible({ timeout: 15000 });
   });
 
   test("trip creation wizard works through all steps", async ({ page }) => {
     await page.goto("/trips/new");
-    await page.waitForLoadState("networkidle");
+    await page.waitForLoadState("domcontentloaded");
 
     await expect(page.locator("text=Create a new trip")).toBeVisible();
 
