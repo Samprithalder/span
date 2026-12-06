@@ -11,6 +11,7 @@ import type { StayProvider } from "@/lib/domain/stay";
 import { amadeusStayProvider } from "@/lib/providers/amadeus";
 import { duffelFlightProvider } from "@/lib/providers/duffel";
 import { frankfurterProvider } from "@/lib/providers/frankfurter";
+import { serpapiResearchProvider } from "@/lib/providers/serpapi";
 
 let flightProviderInstance: FlightProvider | null = null;
 let stayProviderInstance: StayProvider | null = null;
@@ -78,7 +79,18 @@ export function getCurrencyProvider(): CurrencyProvider {
 
 export function getResearchProvider(): ResearchProvider {
   if (!researchProviderInstance) {
-    researchProviderInstance = getDemoResearchProvider();
+    const provider = getEnv("RESEARCH_PROVIDER", "demo");
+    switch (provider) {
+      case "serpapi":
+        researchProviderInstance = serpapiResearchProvider;
+        break;
+      case "brave":
+        // TODO: Implement Brave Search provider
+        researchProviderInstance = getDemoResearchProvider();
+        break;
+      default:
+        researchProviderInstance = getDemoResearchProvider();
+    }
   }
   return researchProviderInstance;
 }

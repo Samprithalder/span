@@ -131,7 +131,7 @@ span/
 | **M2.4: Currency Provider** | ✅ **Complete** | Frankfurter.dev (ECB rates), caching, stale fallback |
 | **M2.5: Flight Provider** | ✅ **Complete** | Duffel API (airline data), caching, retry logic, demo fallback |
 | **M2.6: Hotel Provider** | ✅ **Complete** | Amadeus API (hotel data), OAuth 2.0, retry logic, demo fallback |
-| M2.7: Research Provider | 📋 Planned | SerpApi, web search integration |
+| **M2.7: Research Provider** | ✅ **Complete** | SerpApi (web search), caching, retry logic, demo fallback |
 
 ### Quality Gates (M2.3)
 
@@ -272,13 +272,32 @@ STAY_CACHE_TTL_MS=0                 # No caching of availability (0 = disabled)
 
 ### Web Research (SerpApi)
 
-1. Sign up at [serpapi.com](https://serpapi.com)
+1. Sign up at [serpapi.com](https://serpapi.com) for sandbox access (100 free searches/month)
 2. Get API key
-3. Set env var:
+3. Set env vars:
 ```bash
 RESEARCH_PROVIDER=serpapi
 SERPAPI_KEY=your_key
 ```
+
+**Features**:
+- 100+ search engines (Google, Bing, DuckDuckGo, YouTube, etc.)
+- Rich result metadata (snippets, thumbnails, rich snippets, sitelinks)
+- Location-aware search with country/language support
+- Recency filtering (day/week/month/year)
+- Safe search controls
+- Automatic demo fallback when provider unavailable
+- Retry logic for transient failures (timeout, 5xx, 429)
+
+**Configuration**:
+```bash
+# Optional cache/timeout config
+RESEARCH_SEARCH_TIMEOUT_MS=15000        # 15s total timeout
+RESEARCH_MAX_RETRIES=2                  # Max retry attempts
+RESEARCH_CACHE_TTL_MS=3600000           # 1h cache for search results (optional)
+```
+
+**Attribution**: "Search results via SerpApi" (displayed in UI)
 
 ### Maps (MapLibre GL + Self-hosted Tiles)
 
