@@ -272,7 +272,7 @@ STAY_CACHE_TTL_MS=0                 # No caching of availability (0 = disabled)
 
 ### Web Research (SerpApi)
 
-1. Sign up at [serpapi.com](https://serpapi.com) for sandbox access (100 free searches/month)
+1. Sign up at [serpapi.com](https://serpapi.com) (plan-dependent free tier)
 2. Get API key
 3. Set env vars:
 ```bash
@@ -298,6 +298,8 @@ RESEARCH_CACHE_TTL_MS=3600000           # 1h cache for search results (optional)
 ```
 
 **Attribution**: "Search results via SerpApi" (displayed in UI)
+
+**Note**: Free tier allowance is plan-dependent. Check current SerpApi pricing at https://serpapi.com/pricing.
 
 ### Maps (MapLibre GL + Self-hosted Tiles)
 

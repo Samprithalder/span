@@ -10,7 +10,7 @@ Integrate a real web search provider behind the existing `ResearchProvider` abst
 
 | Provider | Access Model | Sandbox/Free Tier | Coverage | Pricing | Rate Limits | Status |
 |----------|--------------|-------------------|----------|---------|-------------|--------|
-| **SerpApi** | Self-service signup | ✅ 100 searches/mo free | Google, Bing, Baidu, DuckDuckGo | Pay-per-search ($0.01/search) | 100 req/min | **Recommended** |
+| **SerpApi** | Self-service signup | ✅ Plan-dependent free tier | Google, Bing, Baidu, DuckDuckGo | Pay-per-search (plan-dependent) | Up to 100 req/min | **Recommended** |
 | **Brave Search API** | Self-service signup | ✅ 2000 req/mo free | Independent index + Bing | $3/1000 req | 1 req/sec (free), 50/sec (paid) | Alternative |
 | **Google Custom Search (CSE)** | Google Cloud project | ✅ 100/day free | Google index only | $5/1000 queries | 100 queries/sec | Limited (Google-only) |
 | **Bing Web Search API** | Azure Marketplace | ❌ No free tier (trial only) | Bing index | $3/1000 transactions | 1000/sec | Enterprise |
@@ -67,7 +67,7 @@ Integrate a real web search provider behind the existing `ResearchProvider` abst
 RESEARCH_PROVIDER=demo
 
 # SerpApi Web Search
-# Get API key at https://serpapi.com (100 free searches/month)
+# Get API key at https://serpapi.com (plan-dependent free tier; check https://serpapi.com/pricing)
 SERPAPI_KEY=
 
 # Optional cache/timeout config
@@ -218,10 +218,10 @@ GET https://serpapi.com/search?
 | `blogspot.com`, `wordpress.com`, `medium.com`, `substack.com` | `blog` |
 | Default | `article` |
 
-### Confidence Scoring
+### Source Quality Scoring (Heuristic)
 
 ```typescript
-function calculateConfidence(result): number {
+function calculateSourceQuality(result): number {
   let score = 0.5;
   if (result.isVerified) score += 0.2;
   if (["official", "guide"].includes(result.type)) score += 0.1;
@@ -231,6 +231,8 @@ function calculateConfidence(result): number {
   return Math.min(score, 1.0);
 }
 ```
+
+**Note**: This is a source-quality heuristic based on domain authority, snippet length, and presence of images. It does not verify factual accuracy of the content. Do not present as "confidence" in factual truth.
 
 ---
 
@@ -334,12 +336,13 @@ function validateQuery(query: string): boolean {
 
 | Tier | Limit | Window |
 |-------|-------|--------|
-| Free tier | 100 searches/month | Month |
-| Free tier | 100 requests/minute | Minute |
-| Paid (Starter) | 5,000/month | Month |
-| Paid (Business) | 100,000/month | Month |
+| Free tier | Plan-dependent | Month |
+| Free tier | Up to 100 requests/minute | Minute |
+| Paid tiers | Plan-dependent | Month |
 
 **Client-side protection**: Token bucket (30 req/min per user)
+
+**Note**: Check current SerpApi pricing and rate limits at https://serpapi.com/pricing
 
 ---
 
@@ -369,7 +372,7 @@ function validateQuery(query: string): boolean {
 RESEARCH_PROVIDER=demo
 
 # SerpApi Web Search
-# Get API key at https://serpapi.com (100 free searches/month)
+# Get API key at https://serpapi.com (plan-dependent free tier; check https://serpapi.com/pricing)
 SERPAPI_KEY=
 
 # Optional cache/timeout config

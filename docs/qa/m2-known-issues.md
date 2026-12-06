@@ -60,12 +60,12 @@ These exist in the original M1 codebase and are not introduced by M2:
 **Status**: ✅ **DONE (Adapter Ready)** — M2.6
 **Note**: Adapter implemented with mocked tests passing; **not live-verified** with real Amadeus credentials. Production use requires valid Amadeus Self-Service credentials from https://developers.amadeus.com/self-service
 
-### 8. Research Provider Integration ✅ **IMPLEMENTED**
+### 8. Research Provider Integration ✅ **IMPLEMENTED (Adapter Ready)**
 **Issue**: Web research search still used demo fixtures
-**Files**: `src/lib/providers/serpapi.ts`, `src/lib/providers/factory.ts`, `src/app/research/page.tsx`, `src/components/travel/SourceCard.tsx`
-**Status**: Implemented SerpApi (web search) with 100+ engines, caching (1h TTL), retry logic (429/5xx), locale-aware search, recency filters, type inference (official/guide/video/review/forum/blog/article), confidence scoring, deduplication by URL, demo fallback
-**Status**: ✅ **DONE** — M2.7
-**Note**: 32 unit tests passing; adapter implemented with mocked tests; demo fallback when SerpApi unavailable. Production use requires SerpApi key from https://serpapi.com (100 free searches/month)
+**Files**: `src/lib/providers/serpapi.ts`, `src/lib/providers/factory.ts`, `src/app/research/page.tsx`
+**Status**: Implemented SerpApi (web search) with 100+ engines, caching (1h TTL), retry logic (429/5xx), locale-aware search, recency filters, type inference (official/guide/video/review/forum/blog/article), source quality scoring, deduplication by URL, demo fallback
+**Status**: ✅ **DONE (Adapter Ready)** — M2.7
+**Note**: 32 unit tests passing; adapter implemented with mocked tests; demo fallback when SerpApi unavailable. **Not live-verified** — requires valid SerpApi credentials for production verification. Check current SerpApi pricing and free tier at https://serpapi.com/pricing. Confidence scoring is a source-quality heuristic, not factual accuracy verification.
 
 ### 7. Duplicate Prevention Edge Cases
 **API**: `POST /api/trips/[id]/saved-items`
@@ -168,6 +168,6 @@ Never exposed to client; only used in server actions and API routes
 | E2E auth tests | Open | M2.3 | — |
 | Flight provider (Duffel) | ✅ **Done** | M2.5 | — |
 | Hotel provider (Amadeus) | ✅ **Done (Adapter Ready)** | M2.6 | — |
-| Research provider (SerpApi) | ✅ **Done** | M2.7 | — |
+| Research provider (SerpApi) | ✅ **Done (Adapter Ready)** | M2.7 | — |
 | Clerk redirect URLs | Config | Deploy | DevOps |
 | Neon region | Config | Deploy | DevOps |

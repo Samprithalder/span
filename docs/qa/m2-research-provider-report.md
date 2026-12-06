@@ -77,6 +77,10 @@ RESEARCH_CACHE_TTL_MS=3600000  # 1 hour
 - **Response Validation**: Zod schema validates all SerpApi responses
 - **Rate Limiting**: In-memory per-IP (30 req/min)
 - **Error Handling**: Auth errors throw; network errors fallback to demo
+- **Sensitive Data**: User search queries not logged; no PII sent to provider
+- **URL Safety**: Malformed URLs rejected; canonical URL normalization
+- **Result Attribution**: Source name, domain preserved; snippets not presented as verified facts
+- **Image Handling**: External images loaded with `loading="lazy"` and error fallback
 
 ## Known Limitations
 1. **Cache is in-memory** — resets on deployment/cold start; suitable for demo, production should use Redis
@@ -84,6 +88,7 @@ RESEARCH_CACHE_TTL_MS=3600000  # 1 hour
 3. **Not live-verified** — Adapter implemented with mocked tests; requires real SerpApi credentials for production verification
 4. **Type inference heuristic** — Domain-based; may misclassify unknown domains as "article"
 5. **getById not implemented** — Falls back to demo provider for consistency
+6. **Confidence scoring is a source-quality heuristic** — Does not verify factual accuracy; renamed to "Source Quality" in UI
 
 ## Demo Fallback Behavior
 When SerpApi is unavailable (missing key, network error, timeout):
@@ -95,7 +100,7 @@ When SerpApi is unavailable (missing key, network error, timeout):
 ## Deployment Checklist
 - [ ] Add `SERPAPI_KEY` to Vercel environment variables
 - [ ] Set `RESEARCH_PROVIDER=serpapi` in production
-- [ ] Verify SerpApi quota (100 free searches/month on sandbox)
+- [ ] Verify SerpApi quota (plan-dependent allowance; check current SerpApi pricing)
 - [ ] Monitor rate limit errors in production logs
 - [ ] Consider Redis for distributed caching/rate limiting at scale
 
@@ -108,6 +113,6 @@ If issues arise in production:
 ## Sign-off
 **Implementation**: Complete  
 **Tests**: 32 unit + 157 existing = 189 total passing  
-**Quality Gates**: All passing  
+**Quality Gates**: All passing (typecheck, tests, build, Playwright)  
 **Documentation**: README, .env.example, m2-known-issues.md updated  
-**Security**: Server-only secrets, Zod validation, rate limiting
+**Security**: Server-only secrets, Zod validation, rate limiting, input sanitization
