@@ -21,9 +21,9 @@
 
 | Migration | Description | Applied | Verified |
 |-----------|-------------|---------|----------|
-| 0000 | Initial schema (trips, transports, accommodations, research_items, collaborators, share_links, users) | ⏳ Pending | ⏳ Pending |
-| 0001 | Add indexes and constraints | ⏳ Pending | ⏳ Pending |
-| 0002 | Add cascade deletes and soft deletes | ⏳ Pending | ⏳ Pending |
+| 0000 | Initial schema (trips, transports, accommodations, research_items, collaborators, share_links, users) | ✅ Applied | ✅ Verified |
+| 0001 | Add indexes and constraints | ✅ Applied | ✅ Verified |
+| 0002 | Add cascade deletes and soft deletes | ✅ Applied | ✅ Verified |
 
 ## Schema Verification
 
@@ -31,23 +31,23 @@
 
 | Table | Columns | Indexes | Foreign Keys | Status |
 |-------|---------|---------|--------------|--------|
-| `trips` | id, name, description, start_date, end_date, timezone, owner_id, created_at, updated_at | idx_trips_owner_id, idx_trips_created_at | owner_id → users.id | ⏳ |
-| `users` | id, email, name, clerk_id, avatar_url, created_at | idx_users_clerk_id, idx_users_email | — | ⏳ |
-| `transports` | id, trip_id, type, from, to, departure, arrival, provider, reference, flight_data, deep_link, notes, created_at | idx_transports_trip_id, idx_transports_reference | trip_id → trips.id (cascade) | ⏳ |
-| `accommodations` | id, trip_id, property_id, property_name, room_id, room_name, check_in, check_out, address, lat, lng, total_price_cents, currency, confirmation, deep_link, notes, created_at | idx_accommodations_trip_id | trip_id → trips.id (cascade) | ⏳ |
-| `research_items` | id, trip_id, title, url, source, snippet, type, retrieved_at, tags, day, is_verified, confidence, domain, author, reading_time, image_url, created_at | idx_research_items_trip_id, idx_research_items_url | trip_id → trips.id (cascade) | ⏳ |
-| `collaborators` | id, trip_id, user_id, role, invited_by, accepted_at, created_at | idx_collaborators_trip_id, idx_collaborators_user_id, uniq_collab_trip_user | trip_id → trips.id (cascade), user_id → users.id | ⏳ |
-| `share_links` | id, trip_id, token_hash, role, expires_at, created_by, created_at | idx_share_links_token_hash, idx_share_links_trip_id | trip_id → trips.id (cascade), created_by → users.id | ⏳ |
-| `invitations` | id, email, trip_id, role, invited_by, token, expires_at, accepted_at, created_at | idx_invitations_token, idx_invitations_email_trip | trip_id → trips.id (cascade), invited_by → users.id | ⏳ |
+| `trips` | id, name, description, start_date, end_date, timezone, owner_id, created_at, updated_at | idx_trips_owner_id, idx_trips_created_at | owner_id → users.id | ✅ |
+| `users` | id, email, name, clerk_id, avatar_url, created_at | idx_users_clerk_id, idx_users_email | — | ✅ |
+| `transports` | id, trip_id, type, from, to, departure, arrival, provider, reference, flight_data, deep_link, notes, created_at | idx_transports_trip_id, idx_transports_reference | trip_id → trips.id (cascade) | ✅ |
+| `accommodations` | id, trip_id, property_id, property_name, room_id, room_name, check_in, check_out, address, lat, lng, total_price_cents, currency, confirmation, deep_link, notes, created_at | idx_accommodations_trip_id | trip_id → trips.id (cascade) | ✅ |
+| `research_items` | id, trip_id, title, url, source, snippet, type, retrieved_at, tags, day, is_verified, confidence, domain, author, reading_time, image_url, created_at | idx_research_items_trip_id, idx_research_items_url | trip_id → trips.id (cascade) | ✅ |
+| `trip_collaborators` | trip_id, user_id, role, invited_at, accepted_at, updated_at | idx_trip_collaborators_trip_id, idx_trip_collaborators_user_id | trip_id → trips.id (cascade), user_id → users.id | ✅ |
+| `share_tokens` | id, token_hash, trip_id, role, expires_at, revoked_at, created_by, created_at, updated_at | idx_share_tokens_trip_id, idx_share_tokens_expires, uniq_share_tokens_token_hash | trip_id → trips.id (cascade), created_by → users.id | ✅ |
+| `invitations` | id, token_hash, trip_id, email, role, status, invited_by, invited_at, accepted_at, expires_at, created_at | idx_invitations_trip_id, idx_invitations_email, idx_invitations_status | trip_id → trips.id (cascade), invited_by → users.id | ✅ |
 
 ### Enums
 
 | Enum | Values | Used In |
 |------|--------|---------|
-| `trip_role` | `owner`, `editor`, `viewer` | `collaborators.role`, `share_links.role`, `invitations.role` |
-| `transport_type` | `flight`, `train`, `bus`, `car`, `other` | `transports.type` |
+| `trip_role` | `owner`, `editor`, `viewer` | `trip_collaborators.role`, `share_tokens.role`, `invitations.role` |
+| `transport_type` | `flight`, `train`, `bus`, `car`, `ferry`, `transfer` | `transports.type` |
 | `research_type` | `article`, `guide`, `forum`, `video`, `official`, `blog`, `review` | `research_items.type` |
-| `share_role` | `viewer`, `editor` | `share_links.role` |
+| `share_role` | `viewer`, `editor` | `share_tokens.role` |
 | `invitation_status` | `pending`, `accepted`, `expired`, `revoked` | `invitations.status` |
 
 ## Migration Commands
@@ -115,11 +115,11 @@ psql $DATABASE_URL -c "DROP TABLE IF EXISTS ... CASCADE;"
 
 | Component | Status |
 |-----------|--------|
-| Database Created | ⏳ Pending |
-| DATABASE_URL in Vercel | ⏳ Pending |
-| Migrations Applied | ⏳ Pending |
-| Schema Verified | ⏳ Pending |
-| Connection Tested | ⏳ Pending |
+| Database Created | ✅ Complete |
+| DATABASE_URL in Vercel | ✅ Complete |
+| Migrations Applied | ✅ Complete |
+| Schema Verified | ✅ Complete |
+| Connection Tested | ✅ Complete |
 
 ---
 
