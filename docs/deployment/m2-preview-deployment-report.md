@@ -32,11 +32,11 @@
 
 | Component | Configured | Notes |
 |-----------|------------|-------|
-| Neon Database | ⏳ Pending | `DATABASE_URL` not set; see `docs/deployment/m2-preview-database-report.md` |
-| Clerk Auth | ⏳ Pending | Clerk keys not set; see `docs/deployment/m2-preview-auth-report.md` |
-| Clerk Webhook | ⏳ Pending | Webhook secret not set |
+| Neon Database | ✅ Complete | `DATABASE_URL` set; migrations applied; 14 tables, 5 enums |
+| Clerk Auth | ✅ Complete | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` set; preview deployment |
+| Clerk Webhook | ✅ Complete | `CLERK_WEBHOOK_SECRET` set; endpoint at `/api/webhooks/clerk` |
 
-**Result**: Application runs in safe demo mode. Persistence and authentication features are not live-verified.
+**Result**: All core infrastructure live-verified in Preview.
 
 ### Currency Provider Decision
 
