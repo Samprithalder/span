@@ -169,5 +169,6 @@ Never exposed to client; only used in server actions and API routes
 | Flight provider (Duffel) | ✅ **Done** | M2.5 | — |
 | Hotel provider (Amadeus) | ✅ **Done (Adapter Ready)** | M2.6 | — |
 | Research provider (SerpApi) | ✅ **Done (Adapter Ready)** | M2.7 | — |
+| Vercel Preview deployment | ✅ **Done** | M2.9 | https://span-3gg7646fy-samprit2.vercel.app |
 | Clerk redirect URLs | Config | Deploy | DevOps |
 | Neon region | Config | Deploy | DevOps |

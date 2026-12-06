@@ -326,18 +326,43 @@ GEOCODE_PROVIDER=maplibre
 # Install Vercel CLI
 pnpm i -g vercel
 
-# Login and deploy
+# Login and deploy Preview
 vercel login
+vercel
+
+# Deploy Production (authorized only)
 vercel --prod
 ```
 
 ### Environment Variables in Vercel
 
-Add in **Project Settings → Environment Variables**:
+Add in **Project Settings → Environment Variables** (use **Secrets** for credentials):
 
-- **Development**: `.env.local` values
-- **Preview**: Same as development
-- **Production**: Real provider credentials
+| Variable | Preview | Production | Required |
+|----------|---------|------------|----------|
+| `FLIGHT_PROVIDER` | `demo` | `demo` / `duffel` | No |
+| `STAY_PROVIDER` | `demo` | `demo` / `amadeus` | No |
+| `CURRENCY_PROVIDER` | `demo` | `frankfurter` | No |
+| `RESEARCH_PROVIDER` | `demo` | `demo` / `serpapi` | No |
+| `GEOCODE_PROVIDER` | `demo` | `demo` / `maplibre` | No |
+| `DUFFEL_API_TOKEN` | (empty) | Real key | Only for live flights |
+| `AMADEUS_CLIENT_ID` | (empty) | Real key | Only for live stays |
+| `AMADEUS_CLIENT_SECRET` | (empty) | Real key | Only for live stays |
+| `SERPAPI_KEY` | (empty) | Real key | Only for live research |
+| `DATABASE_URL` | Neon preview branch | Neon main branch | Yes (persistence) |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk preview | Clerk production | Yes (auth) |
+| `CLERK_SECRET_KEY` | Clerk preview | Clerk production | Yes (auth) |
+| `CLERK_WEBHOOK_SECRET` | Clerk preview | Clerk production | Yes (webhooks) |
+| `NEXT_PUBLIC_APP_URL` | `https://<preview>.vercel.app` | `https://span.app` | Yes |
+
+**Default Preview Configuration** (safe demo mode):
+```bash
+FLIGHT_PROVIDER=demo
+STAY_PROVIDER=demo
+CURRENCY_PROVIDER=demo
+RESEARCH_PROVIDER=demo
+GEOCODE_PROVIDER=demo
+```
 
 ### Build Configuration
 
@@ -358,6 +383,14 @@ Add in **Project Settings → Environment Variables**:
   }
 }
 ```
+
+### Preview Deployment Checklist
+
+See [docs/deployment/preview-checklist.md](docs/deployment/preview-checklist.md) for full verification steps.
+
+### Production Deployment
+
+Requires explicit authorization. See [docs/deployment/preview-checklist.md](docs/deployment/preview-checklist.md#production-deployment-separate-authorization-required).
 
 ---
 
